@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdi
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assemble, publishedGames } from '../tools/assemble.mjs';
+import { assemble, publishedGames, readVersion, versionNotes } from '../tools/assemble.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -71,4 +71,24 @@ test("_headers：全ページに CSP（default-src 'none'、通信先の許可�
   assert.match(csp, /default-src 'none'/);
   assert.doesNotMatch(csp, /connect-src|https?:|\*/, '通信先を許していない');
   assert.match(csp, /frame-ancestors 'none'/);
+});
+
+test('版の目印（G-09）：読む・一覧と比べる', () => {
+  const g = { slug: 'dopa-x', version: '0.1.1' };
+  assert.equal(readVersion('<!DOCTYPE html><head><meta charset="utf-8"><meta name="dopa-version" content="0.1.1"></head>'), '0.1.1');
+  assert.equal(readVersion('<meta content="0.2" name="dopa-version">'), '0.2', '属性の順は問わない');
+  assert.equal(readVersion('<meta name="description" content="x">'), null);
+  assert.deepEqual(versionNotes(g, '<meta name="dopa-version" content="0.1.1">'), []);
+  assert.match(versionNotes(g, '<meta name="dopa-version" content="0.1.2">')[0], /0\.1\.2.*0\.1\.1/);
+  assert.match(versionNotes(g, '<p>ver 0.1.1</p>')[0], /目印.*ない/);
+});
+
+test('組み立て：版のずれは止めずに知らせる', () => {
+  const dir = fixture((g) => `<!DOCTYPE html><html><head><meta name="dopa-version" content="9.9"></head><body>${g.slug}</body></html>`);
+  const placed = assemble({ data, landing, headers, gamesDir: join(dir, 'games'), outDir: join(dir, 'site') });
+  for (const p of placed) {
+    assert.equal(p.version, '9.9');
+    assert.equal(p.notes.length, 1);
+  }
+  rmSync(dir, { recursive: true, force: true });
 });

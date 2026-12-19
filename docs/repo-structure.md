@@ -49,6 +49,9 @@ dopa-games/
     ├── publishing.md          公開のしかた（Cloudflare Pages）、引っ越し、ハブの更新
     ├── cloudflare-guide.html  公開の手順書（アカウント・トークン・鍵の管理・困ったとき）
     ├── decisions.md           シリーズをまたぐ決定（G-番号）と S-番号の案内
+    ├── requests/
+    │   ├── README.md          各ゲームへの依頼の一覧と、ゲームごとの状態
+    │   └── <依頼>.md          決まり・完了条件・各ゲームのセッションに貼る文
     └── ideas/
         ├── README.md          企画案の一覧、物差し、評価の記録
         ├── _template.md       企画案のひな形

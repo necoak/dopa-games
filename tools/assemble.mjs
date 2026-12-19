@@ -26,6 +26,25 @@ export function checkHtml(name, html, { allowRepoLinks = false } = {}) {
   if (problems.length) throw new Error(`${name}: ${problems.join('、')}`);
 }
 
+// G-09：ゲームの HTML の版の目印 <meta name="dopa-version" content="0.1.1"> を読む。なければ null
+export function readVersion(html) {
+  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!/\bname\s*=\s*["']dopa-version["']/i.test(tag)) continue;
+    const c = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    return c ? c[1].trim() : null;
+  }
+  return null;
+}
+
+// 一覧（games.json）の版と、配るゲームの版の目印を比べる。止めずに知らせるだけ
+export function versionNotes(game, html) {
+  const v = readVersion(html);
+  if (v === null) return [`${game.slug}：版の目印 <meta name="dopa-version"> がない（G-09。一覧の版は ${game.version}）`];
+  if (v !== game.version) return [`${game.slug}：ゲームの版は ${v}、一覧（data/games.json）は ${game.version}。一覧を直す`];
+  return [];
+}
+
 export function assemble({ data, landing, headers, gamesDir, outDir }) {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
@@ -43,7 +62,7 @@ export function assemble({ data, landing, headers, gamesDir, outDir }) {
     if (g.pagesPath !== `../${g.slug}/`) throw new Error(`${g.slug}: pagesPath が ../${g.slug}/ でない`);
     mkdirSync(join(outDir, g.slug), { recursive: true });
     writeFileSync(join(outDir, g.slug, 'index.html'), html);
-    placed.push({ slug: g.slug, bytes: Buffer.byteLength(html) });
+    placed.push({ slug: g.slug, bytes: Buffer.byteLength(html), version: readVersion(html), notes: versionNotes(g, html) });
   }
   return placed;
 }
@@ -65,6 +84,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       gamesDir: resolve(gamesDir),
       outDir: resolve(outDir),
     });
-    console.log(`${outDir} を組み立てた：/ と ${placed.map((p) => `/${p.slug}/（${p.bytes} バイト）`).join('、')}`);
+    console.log(`${outDir} を組み立てた：/ と ${placed.map((p) => `/${p.slug}/（${p.bytes} バイト、版 ${p.version ?? 'なし'}）`).join('、')}`);
+    // GitHub Actions では ::warning:: が実行の画面に黄色で出る（公開は止めない）
+    for (const n of placed.flatMap((p) => p.notes)) console.log(`::warning title=版（G-09）::${n}`);
   }
 }

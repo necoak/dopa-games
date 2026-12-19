@@ -22,7 +22,7 @@
 
 1. ランディングページを作り直してコミットと一致するか、`node --test tests/` に合格するかを見る
 2. 公開中のゲームごとに、`main` の `dist/index.html` だけを取る（`git clone --sparse`）
-3. `node tools/assemble.mjs --games _games --out _site` でサイトを組み立てる。ゲームの HTML に `http(s)://` の参照があれば止める
+3. `node tools/assemble.mjs --games _games --out _site` でサイトを組み立てる。ゲームの HTML に `http(s)://` の参照があれば止める。ゲームの版の目印 `<meta name="dopa-version">` を読み、`data/games.json` の版とずれていれば（目印がなければ）、実行の画面に黄色の警告を出す（止めない。G-09）
 4. Cloudflare の鍵があれば `wrangler pages deploy` で出す。なければ組み立てまでで止める（失敗にしない）
 
 Actions の部品：`actions/checkout@v5`・`actions/setup-node@v5`（Node 24）、`cloudflare/wrangler-action@v3`（2026-12-19 の時点で Node 20 の古い形のまま。GitHub が Node 24 で動かしていて、警告が出るが公開には影響しない。新しい版が出たら上げる）。
@@ -58,7 +58,7 @@ node tools/assemble.mjs --games <ゲームを並べたフォルダ> --out _site
 6. **URLを確かめる**：Cloudflare の「Workers & Pages」でプロジェクトを開き、URL（`dopa-games.pages.dev` など）をスマホで開く。名前が使われていて別の名前を付けたいときは、GitHub の Variables に `CF_PAGES_PROJECT` を足して、5 からやり直す
 7. 決まったURLを、このファイルの「形」と `docs/catalog.md` に書く
 
-2026-12-19：1〜6 が済み、手で回した公開（workflow_dispatch）が成功した。プロジェクト `dopa-games` が作られ、3つのファイル（入口・ドパ球 `14cf558`・ドパ漫 `7bd9b69`）が送られた。実機での確認は、まだ
+2026-12-19：1〜6 が済み、手で回した公開（workflow_dispatch）が成功した。プロジェクト `dopa-games` が作られ、3つのファイル（入口・ドパ球 `14cf558`・ドパ漫 `7bd9b69`）が送られた。実機での確認は、2026-12-19 にユーザーが行い、問題はなかった。2回目の公開（`882f8c5`。リポジトリへのリンクを足したランディングページ）も成功した
 
 ## 前の公開先（GitHub Pages）からの引っ越し
 
@@ -79,6 +79,10 @@ node tools/assemble.mjs --games <ゲームを並べたフォルダ> --out _site
 1. ゲームの `main` に、公開できる `dist/index.html` を入れる（そのゲームのリポジトリのセッションで。qa の合格のあと）。リポジトリは **Public** にする（ワークフローが鍵なしで取れるように）
 2. **ハブを更新する**（下）。`status` を `published` にすると、次の公開から `/dopa-<名前>/` に出る
 3. 公開されたページを実機で開いて確かめる
+
+## 版がずれたとき（G-09）
+
+Actions の実行の画面に「版（G-09）」の黄色の警告が出たら、`data/games.json` のそのゲームの `version` を、警告に出ているゲームの版に直して `asOf` を進め、下の「ハブの更新」をする。各ゲームが版の目印を入れるまでは、「目印がない」の警告が出続ける（[requests/version-and-link.md](requests/version-and-link.md)）。
 
 ## ハブの更新
 

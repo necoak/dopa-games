@@ -19,7 +19,8 @@
     - `docs/ideas/<名前>.md` の状態を「採用」にし、リポジトリ名を書く。[ideas/README.md](ideas/README.md) の表も直す
     - `data/games.json` に1行足す（`status: "developing"`、`pagesPath: null`。載せたくないうちは `listed: false`）
     - [catalog.md](catalog.md) と [repo-structure.md](repo-structure.md) に足し、`node tools/build.mjs` と `node --test tests/`
-11. **公開する**：[publishing.md](publishing.md)
+11. **版とリンク**：テンプレート 1.1.0 より前から作るなら、[requests/version-and-link.md](requests/version-and-link.md) を最初の `main` までに入れる（版の目印、更新履歴、タイトルのランディングページへのリンク）
+12. **公開する**：[publishing.md](publishing.md)
 
 ## ゲームの名前
 

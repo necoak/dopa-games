@@ -23,6 +23,7 @@ test('games.json：作品ごとに要る項目がそろっている', () => {
     assert.equal([...g.kanji].length, 1, `${g.slug}: リールの字は1字`);
     assert.match(g.color, /^#[0-9a-f]{6}$/);
     assert.ok(['published', 'developing'].includes(g.status), `${g.slug}: status`);
+    assert.match(g.version, /^\d+\.\d+(\.\d+)?$/, `${g.slug}: 版は 0.2 か 0.2.1 の形（G-09）`);
     if (g.status === 'published') assert.equal(g.pagesPath, `../${g.slug}/`, `${g.slug}: 公開中なら相対の pagesPath`);
     else assert.equal(g.pagesPath, null, `${g.slug}: 公開していないなら pagesPath は null`);
   }
@@ -73,7 +74,7 @@ test('企画案：ひな形の項目がそろい、一覧（README）に載っ�
 });
 
 test('文書の中の相対リンクが切れていない', () => {
-  const docs = ['README.md', 'CLAUDE.md', ...readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`), ...readdirSync(join(root, 'docs/ideas')).filter((f) => f.endsWith('.md')).map((f) => `docs/ideas/${f}`)];
+  const docs = ['README.md', 'CLAUDE.md', ...readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`), ...readdirSync(join(root, 'docs/ideas')).filter((f) => f.endsWith('.md')).map((f) => `docs/ideas/${f}`), ...readdirSync(join(root, 'docs/requests')).filter((f) => f.endsWith('.md')).map((f) => `docs/requests/${f}`)];
   for (const d of docs) {
     for (const m of read(d).matchAll(/\]\(([^)#]+)(#[^)]*)?\)/g)) {
       const target = m[1];
