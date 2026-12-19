@@ -32,19 +32,21 @@ dopa-games/
 ├── CLAUDE.md                  このリポジトリの決まり
 ├── data/games.json            作品の一覧の正（ランディングページと catalog.md の元）
 ├── site/                      ランディングページの材料
-│   ├── index.template.html      骨組み（{{差し込み口}}）
+│   ├── index.template.html      骨組み（差し込み口）
 │   ├── style.css
 │   └── app.js                   リールの演出（JS がなくても一覧は読める）
 ├── tools/build.mjs            site/ と data/ から dist/index.html を作る
+├── tools/assemble.mjs         入口と公開中のゲームを1つのサイト（_site/）に組み立てる
+├── deploy/_headers            公開するサイトのヘッダー（CSP）
 ├── dist/index.html            ランディングページ（コミットに入れる。Pages に出す）
-├── tests/site.test.mjs        データ・外部参照・一覧とのずれ・企画案の形・リンク切れの検査
-├── .github/workflows/pages.yml  main の dist/index.html が変わったら Pages に出す
+├── tests/                     index.js（入口）、site.test.mjs（データ・外部参照・一覧とのずれ・企画案の形・リンク切れ）、assemble.test.mjs（組み立てとヘッダー）
+├── .github/workflows/cloudflare.yml  サイトを組み立てて Cloudflare Pages に出す（main の変更・毎日・手で）
 └── docs/
     ├── series.md              シリーズの型と、新作の条件
     ├── catalog.md             作品の一覧（くわしい版）
     ├── repo-structure.md      この文書
     ├── new-game.md            新作の始め方（企画 → リポジトリ → 公開 → ハブへの登録）
-    ├── publishing.md          公開のしかた（GitHub Pages）とハブの更新
+    ├── publishing.md          公開のしかた（Cloudflare Pages）、引っ越し、ハブの更新
     ├── decisions.md           シリーズをまたぐ決定（G-番号）と S-番号の案内
     └── ideas/
         ├── README.md          企画案の一覧、物差し、評価の記録
@@ -66,7 +68,7 @@ dopa-<名前>/
 ├── .claude/
 │   ├── agents/              pm・senior-pm・pmo・dev-engine・dev-ui・qa・e2e の7体
 │   └── settings.json        外部通信とパッケージの取得の禁止
-├── .github/workflows/pages.yml   公開するときだけ（publishing.md）
+├── .github/workflows/pages.yml   GitHub Pages で公開していたもの（ドパ球・ドパ漫。Cloudflare に移ったら要らなくなる）
 ├── docs/
 │   ├── game-design.md       企画書（PO）。節の名前はテンプレートのまま
 │   ├── dev-plan.md          体制・ゲート・クラウド環境・次のセッションの始め方（PO）

@@ -2,25 +2,77 @@
 
 更新日：2026-12-19
 
-## 形
+## 形（G-07）
 
-ドパシリーズは **GitHub Pages** で公開します（ドパ球 2026-12-08、ドパ漫 2026-12-19 にユーザーが決めた）。
+シリーズ全体を、**Cloudflare Pages のプロジェクト1つ**にまとめて出します。独自ドメインは取らず、`pages.dev` のURLをずっと使います（ユーザーの決定 2026-12-19。費用は0円）。
 
-| もの | 公開先 | 出すもの |
+| パス | 中身 | 元 |
 | --- | --- | --- |
-| 入口（このリポジトリ） | `necoak.github.io/dopa-games/` | `dist/index.html` |
-| 各ゲーム | `necoak.github.io/dopa-<名前>/` | そのリポジトリの `dist/index.html` だけ（自己テスト入りの `dist/index.test.html` は出さない） |
+| `/` | ランディングページ | このリポジトリの `dist/index.html` |
+| `/dopa-<名前>/` | 公開中のゲーム（`data/games.json` の `status` が `published`） | 各ゲームのリポジトリの `main` の `dist/index.html` だけ（自己テスト入りの `dist/index.test.html` は出さない） |
+| 全ページ | ヘッダー：CSP（`default-src 'none'`。外への通信をブラウザが止める）ほか | `deploy/_headers` |
 
-入口からゲームへのリンクは相対（`../dopa-yakyu/`）です。同じ持ち主の Pages なので、そのままつながります。ページの中に `https://` を書かずに済みます。
+- URL：`https://<プロジェクト名>.pages.dev/`。プロジェクト名は `dopa-games`（GitHub の変数 `CF_PAGES_PROJECT` で変えられる）。名前が使われていたら別の名前にする
+- **一度公開したURLは変えない**。保存（localStorage）はドメインごとに分かれるので、URLを変えると遊んでいる人の名鑑が新しいURLに引き継がれない
+- ランディングページからゲームへのリンクは相対（`../dopa-yakyu/`）。サイトの直下の `/dopa-yakyu/` に届く
+
+## 仕組み
+
+`.github/workflows/cloudflare.yml`（GitHub の上で動く。エージェントは `git push` だけ）。
+
+1. ランディングページを作り直してコミットと一致するか、`node --test tests/` に合格するかを見る
+2. 公開中のゲームごとに、`main` の `dist/index.html` だけを取る（`git clone --sparse`）
+3. `node tools/assemble.mjs --games _games --out _site` でサイトを組み立てる。ゲームの HTML に `http(s)://` の参照があれば止める
+4. Cloudflare の鍵があれば `wrangler pages deploy` で出す。なければ組み立てまでで止める（失敗にしない）
+
+動くとき：このリポジトリの `main` で `dist/index.html`・`data/games.json`・`deploy/`・`tools/assemble.mjs`・ワークフローが変わったとき、毎日 3:17（日本時間。ゲームの `main` の更新を拾う）、手で回したとき。
+
+手元で組み立てだけ試すとき（ゲームの `dist/` を並べたフォルダを用意して）：
+
+```
+node tools/assemble.mjs --list
+node tools/assemble.mjs --games <ゲームを並べたフォルダ> --out _site
+```
+
+### 確かめたこと（2026-12-19）
+
+ワークフローと同じ取り方（`git clone --sparse`）でドパ球（`14cf558`）とドパ漫（`7bd9b69`）の `main` を取り、組み立てたサイトを `_headers` のヘッダー付きで手元から配り、Chromium（幅390）で開いた。
+
+- ランディングページ・ドパ球・ドパ漫の3ページで、CSP の違反0件、ページのエラー0件、外へのリクエスト0件
+- ドパ球は小2の結果まで、ドパ漫は決勝まで進めた
+- `data:` と `blob:` の画像は表示でき（ドパ球の結果の画像は `blob:` を使う）、`fetch` は CSP で止まった
+- ランディングページの「遊ぶ」のリンク2つが、どちらも 200 で開いた
+- 実機（iPhone の Safari など）では、まだ見ていない
+
+## 最初の公開（ユーザーがすること）
+
+1. **Cloudflare のアカウントを作る**（無料）
+2. **APIトークンを作る**：Cloudflare のダッシュボードの「My Profile → API Tokens → Create Token」で、「Custom token」を選び、権限を **Account・Cloudflare Pages・Edit** だけにする
+3. **アカウントIDを控える**：ダッシュボードの「Workers & Pages」の画面の右側に出る
+4. **GitHub に鍵を入れる**：`necoak/dopa-games` の Settings → Secrets and variables → Actions で、Secrets に `CLOUDFLARE_API_TOKEN`（2 のトークン）と `CLOUDFLARE_ACCOUNT_ID`（3 のID）を足す。チャットに鍵を貼らない
+5. **手で1回回す**：Actions の「Cloudflare Pages に公開」→「Run workflow」。プロジェクトがなければ自動で作られる
+6. **URLを確かめる**：Cloudflare の「Workers & Pages」でプロジェクトを開き、URL（`dopa-games.pages.dev` など）をスマホで開く。名前が使われていて別の名前を付けたいときは、GitHub の Variables に `CF_PAGES_PROJECT` を足して、5 からやり直す
+7. 決まったURLを、このファイルの「形」と `docs/catalog.md` に書く
+
+## 前の公開先（GitHub Pages）からの引っ越し
+
+ドパ球とドパ漫は `necoak.github.io/dopa-<名前>/` で公開中です。
+
+| # | すること | どこで | いつ |
+| --- | --- | --- | --- |
+| 1 | 新しいURLで遊べることを実機で確かめる | ユーザー | 最初の公開のあと |
+| 2 | 新しいURLだけを案内する（SNS などで古いURLを広めない） | ユーザー | 1 のあと |
+| 3 | 古いURLのタイトル画面に「引っ越しました」の案内を出すか決める。名鑑は引き継がれないことも書く。ゲームの中に `https://` を入れない決まりがあるので、案内は文字だけにするか、決まりに例外を足すかを決める | 各ゲームのリポジトリのセッション | ドパ漫は大会の放送（12-20）のあと |
+| 4 | 古い GitHub Pages を止めるか、残すかを決める（残すと、そこで遊び続ける人の名鑑は消えない） | ユーザー | 3 のあと |
+| 5 | 保存の書き出しと読み込みを作れば、名鑑を新しいURLへ持っていける（各ゲームの後回し項目） | 各ゲームのリポジトリのセッション | 任意 |
+
+このリポジトリ（入口）は GitHub Pages では公開していません。GitHub Pages の設定は要りません。
 
 ## ゲームを公開する手順
 
-1. リポジトリを **Public** にする（ユーザー）
-2. `.github/workflows/pages.yml` を足す。ドパ球・ドパ漫と同じもの（`main` の `dist/index.html` が変わったら、ビルドし直してコミットと一致するか・静的チェックに合格するかを見てから、`dist/index.html` だけを出す）。持ち主は PO
-3. `main` に入れる（ユーザーが頼んだとき。PR でも直接でもよい）
-4. GitHub のリポジトリの Settings → Pages で、Source を「GitHub Actions」にする（ユーザー。最初の1回だけ）
-5. 公開されたページを実機で開いて確かめる
-6. **ハブを更新する**（下）
+1. ゲームの `main` に、公開できる `dist/index.html` を入れる（そのゲームのリポジトリのセッションで。qa の合格のあと）。リポジトリは **Public** にする（ワークフローが鍵なしで取れるように）
+2. **ハブを更新する**（下）。`status` を `published` にすると、次の公開から `/dopa-<名前>/` に出る
+3. 公開されたページを実機で開いて確かめる
 
 ## ハブの更新
 
@@ -33,8 +85,4 @@
 2. [catalog.md](catalog.md) の表とメモを合わせる（時点の日付も `asOf` と同じにする）
 3. `node tools/build.mjs` → `node --test tests/`
 4. `data/games.json`・`docs/catalog.md`・`dist/index.html` を一緒にコミットする
-5. `main` に入ると、このリポジトリのワークフローが入口を出し直す
-
-## このリポジトリの Pages を最初に有効にする
-
-`.github/workflows/pages.yml` は入れてあります。最初の1回だけ、ユーザーが GitHub の `necoak/dopa-games` の Settings → Pages で、Source を「GitHub Actions」にします。そのあと Actions の「GitHub Pages に公開」を手で1回回すか、`dist/index.html` の変わったコミットを `main` に入れると公開されます。
+5. `main` に入ると、ワークフローがサイト全体を出し直す

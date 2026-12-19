@@ -26,6 +26,7 @@
 - CDN、Webフォント、外部画像を使わない。フォントは端末のシステムフォント
 - WebFetch、WebSearch、ブラウザのダウンロードを使わない
 - ランディングページに `http://` や `https://` の参照を入れない（`tests/site.test.mjs` で検査する）。ゲームへのリンクは相対（`../dopa-yakyu/`）
+- 公開（Cloudflare Pages）は GitHub Actions が行う（G-07、`docs/publishing.md`）。エージェントは Cloudflare に直接つながない（wrangler を手元で使わない）。鍵はユーザーが GitHub の Secrets に入れる。チャットやファイルに書かない
 
 ## コマンド
 
@@ -33,6 +34,7 @@
 | --- | --- |
 | ランディングページを作る | `node tools/build.mjs` |
 | 検査 | `node --test tests/` |
+| 公開するサイトを組み立てる（ゲームの `dist/` を並べたフォルダから） | `node tools/assemble.mjs --games <dir> --out _site` |
 
 `data/games.json` か `site/` を変えたら、`node tools/build.mjs` を回して `dist/index.html` も一緒にコミットする。コミットの前に `node --test tests/` を通す。
 

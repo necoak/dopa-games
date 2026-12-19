@@ -8,7 +8,7 @@
 
 1. **企画案を書く**：[ideas/_template.md](ideas/_template.md) を写して `docs/ideas/<名前>.md` を作り、[ideas/README.md](ideas/README.md) の表に「候補」で1行足す
 2. **比べて選ぶ**：候補を [ideas/README.md](ideas/README.md) の「物差し」で採点する。案がいくつかあるときは、別のモデルの評価者に採点させてもよい（ドパ漫の D-001 のやり方）。結果を「評価の記録」に残す
-3. **ユーザーが決める**：作る作品、納期、公開するか（公開するならリポジトリを Public に）
+3. **ユーザーが決める**：作る作品、納期、公開するか（公開するならリポジトリを Public に。公開はハブがまとめて行う）
 4. **リポジトリを作る**：GitHub で `necoak/dopa-template` の「Use this template」から `necoak/dopa-<名前>` を作る（ユーザーが作る）
 5. **クラウド環境**：テンプレートの `docs/dev-plan.md` 9節。セッションに付けるリポジトリは、新しいもの1つだけ（S-05）。セットアップスクリプトは `tools/cloud-setup.sh` の中身
 6. **名前を替える**：`node tools/init-game.mjs --name ドパ〇〇 --slug dopa-<名前> --key dopa<名前> --tagline "ドーパミン〇〇"`（テンプレートの `docs/template.md`「新しいゲームを始める」）

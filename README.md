@@ -4,7 +4,8 @@
 
 | 中身 | 場所 |
 | --- | --- |
-| ランディングページ（GitHub Pages で `necoak.github.io/dopa-games/` に出す） | `site/`（材料）、`data/games.json`（作品の一覧の正）、`dist/index.html`（できあがり） |
+| ランディングページ | `site/`（材料）、`data/games.json`（作品の一覧の正）、`dist/index.html`（できあがり） |
+| シリーズ全体の公開（Cloudflare Pages。入口と公開中のゲームを1つのサイトに組み立てる） | `tools/assemble.mjs`、`deploy/_headers`、`.github/workflows/cloudflare.yml`。手順は [docs/publishing.md](docs/publishing.md) |
 | 作品の一覧（リポジトリ・公開先・進み具合） | [docs/catalog.md](docs/catalog.md) |
 | 企画案（候補・保留・見送り）と、案を比べる物差し | [docs/ideas/README.md](docs/ideas/README.md) |
 | シリーズ共通の資料（型、リポジトリの構成、新作の始め方、公開のしかた、決定） | [docs/](docs/series.md) |
@@ -29,7 +30,7 @@
 | ドパシリーズとは何か。新作の条件 | [docs/series.md](docs/series.md) |
 | 各リポジトリの中の構成と、持ち主 | [docs/repo-structure.md](docs/repo-structure.md) |
 | 新しいゲームを始める手順（企画からハブへの登録まで） | [docs/new-game.md](docs/new-game.md) |
-| 公開のしかた（GitHub Pages） | [docs/publishing.md](docs/publishing.md) |
+| 公開のしかた（Cloudflare Pages）と、GitHub Pages からの引っ越し | [docs/publishing.md](docs/publishing.md) |
 | シリーズをまたぐ決定（G-番号）と、テンプレートの決まり（S-番号）の場所 | [docs/decisions.md](docs/decisions.md) |
 
 ## コマンド
@@ -39,6 +40,7 @@ Node.js の標準機能だけで動きます（パッケージは入れません
 | 目的 | コマンド |
 | --- | --- |
 | ランディングページを作る | `node tools/build.mjs` |
-| 検査（データ・外部参照・一覧とのずれ・リンク切れ） | `node --test tests/` |
+| 検査（データ・外部参照・一覧とのずれ・リンク切れ・サイトの組み立て） | `node --test tests/` |
+| 公開するサイトを組み立てる | `node tools/assemble.mjs --games <dir> --out _site` |
 
-`dist/index.html` はコミットに入れます。サーバーなしで、ファイルを直接開いても見られます（ゲームへのリンクは Pages の上でだけつながります）。
+`dist/index.html` はコミットに入れます。サーバーなしで、ファイルを直接開いても見られます（ゲームへのリンクは公開したサイトの上でだけつながります）。

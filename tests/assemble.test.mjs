@@ -1,0 +1,60 @@
+// Cloudflare に出すサイトの組み立て（tools/assemble.mjs）の検査。外への通信はしない（見本のゲームで組む）。
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { assemble, publishedGames } from '../tools/assemble.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const data = JSON.parse(read('data/games.json'));
+const landing = read('dist/index.html');
+const headers = read('deploy/_headers');
+
+function fixture(htmlFor = () => '<!DOCTYPE html><html><body>game</body></html>') {
+  const dir = mkdtempSync(join(tmpdir(), 'dopa-assemble-'));
+  for (const g of publishedGames(data)) {
+    mkdirSync(join(dir, 'games', g.slug, 'dist'), { recursive: true });
+    writeFileSync(join(dir, 'games', g.slug, 'dist', 'index.html'), htmlFor(g));
+  }
+  return dir;
+}
+
+test('組み立て：直下にランディングページと _headers、公開中のゲームは /<slug>/index.html', () => {
+  const dir = fixture();
+  const out = join(dir, 'site');
+  assemble({ data, landing, headers, gamesDir: join(dir, 'games'), outDir: out });
+  assert.equal(readFileSync(join(out, 'index.html'), 'utf8'), landing);
+  assert.equal(readFileSync(join(out, '_headers'), 'utf8'), headers);
+  const pub = publishedGames(data).map((g) => g.slug).sort();
+  assert.deepEqual(readdirSync(out, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort(), pub, '公開中のゲームだけが置かれる');
+  for (const s of pub) assert.ok(existsSync(join(out, s, 'index.html')));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('組み立て：ゲームに外部参照があれば止める', () => {
+  const bad = publishedGames(data)[0].slug;
+  const dir = fixture((g) => `<!DOCTYPE html><html><body>${g.slug === bad ? '<img src="https://example.invalid/a.png">' : 'ok'}</body></html>`);
+  assert.throws(() => assemble({ data, landing, headers, gamesDir: join(dir, 'games'), outDir: join(dir, 'site') }), new RegExp(bad));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('組み立て：公開中のゲームが取れていなければ止める', () => {
+  const dir = fixture();
+  const miss = publishedGames(data)[0].slug;
+  rmSync(join(dir, 'games', miss), { recursive: true });
+  assert.throws(() => assemble({ data, landing, headers, gamesDir: join(dir, 'games'), outDir: join(dir, 'site') }), new RegExp(miss));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("_headers：全ページに CSP（default-src 'none'、通信先の許可なし）", () => {
+  const lines = headers.split('\n').filter((l) => !l.startsWith('#'));
+  assert.equal(lines[0], '/*');
+  const csp = lines.find((l) => l.trim().startsWith('Content-Security-Policy:'));
+  assert.ok(csp, 'CSP の行がない');
+  assert.match(csp, /default-src 'none'/);
+  assert.doesNotMatch(csp, /connect-src|https?:|\*/, '通信先を許していない');
+  assert.match(csp, /frame-ancestors 'none'/);
+});

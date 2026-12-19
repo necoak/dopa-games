@@ -1,0 +1,9 @@
+# Cloudflare Pages のヘッダー（G-07）。全ページに付ける。
+# CSP：ページから外へは何も取りに行かせない（シリーズの「外部と通信しない」をブラウザの側でも守らせる）。
+# - script・style はインラインだけ（成果物は HTML 1枚なので、これで足りる）
+# - img・media は data: と blob: だけ（ドパ球の結果の画像は canvas から blob: で作る）
+# - connect-src は書かない（default-src 'none' で、fetch などの通信をすべて止める）
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

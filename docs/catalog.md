@@ -6,7 +6,9 @@
 
 ## ゲーム
 
-| 作品 | 題材 | 状態 | 版 | 公開先 | リポジトリ | 既定のブランチ | 進み具合 |
+公開先は Cloudflare Pages（`<プロジェクト名>.pages.dev/dopa-<名前>/`）に移す途中です（G-07、[publishing.md](publishing.md)）。最初の公開が済むまでは、下の GitHub Pages のURLが動いています。
+
+| 作品 | 題材 | 状態 | 版 | 公開先（いま） | リポジトリ | 既定のブランチ | 進み具合 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ドパ球（ドパだま） | 野球 | 公開中 | 0.1 | `necoak.github.io/dopa-yakyu/` | `necoak/dopa-yakyu` | `main` | M0〜M15 完了・公開中。M16（ゲームの調整 Q1〜Q4）が進行中 |
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
@@ -18,7 +20,7 @@
 | リポジトリ | 役割 | 版 |
 | --- | --- | --- |
 | `necoak/dopa-template` | 新作を始めるテンプレート（体制・道具・テスト・見本のゲーム）。使い方は、そのリポジトリの `docs/template.md` | 1.0.0 |
-| `necoak/dopa-games` | このリポジトリ。ランディングページ、企画案、作品の一覧、シリーズ共通の資料 | — |
+| `necoak/dopa-games` | このリポジトリ。ランディングページ、企画案、作品の一覧、シリーズ共通の資料。シリーズ全体を Cloudflare Pages に出す | — |
 
 ## 作品ごとのメモ
 
@@ -26,13 +28,13 @@
 
 - 1タップで1年。小1〜社会人まで最長18スピン、約3〜5分。ドラフトで指名されて入団すればクリア
 - シリーズの最初の作品で、体制（PO・PM・qa・e2e など）と品質ゲートはここで生まれた。テンプレートより前から作っているので、`template.json` はない
-- 公開：GitHub Pages（2026-12-08 にユーザーが決めた。比較の資料はそのリポジトリの `docs/publish/`）
+- 公開：GitHub Pages（2026-12-08 にユーザーが決めた。比較の資料と Cloudflare Pages の手順書はそのリポジトリの `docs/publish/`）。Cloudflare Pages に移す途中（G-07）
 
 ### ドパ拳
 
 - 半年に1回スロット。ジムと階級を選び、プロの王座を獲ればクリア。そのあとは防衛か、上の王座か、勇退か
 - テンプレート 1.0.0 は、ドパ拳の M1.5 の体制・道具・テストから抜き出した
-- 既定のブランチが `main` でない。公開するときは、`main` を作って Pages の設定をする（[publishing.md](publishing.md)）
+- 既定のブランチが `main` でない。公開するときは `main` を作り、ハブの `data/games.json` を `published` にする（[publishing.md](publishing.md)）
 
 ### ドパ歌
 

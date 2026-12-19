@@ -1,0 +1,81 @@
+# シリーズ全体を Cloudflare Pages に出す（G-07。ユーザーの決定 2026-12-19：独自ドメインなし・プロジェクト1つ）。
+#   /               ランディングページ（このリポジトリの dist/index.html）
+#   /dopa-<名前>/   公開中のゲーム（data/games.json の status が published）。各ゲームの main の dist/index.html
+# ゲームの main が変わっても、このリポジトリには知らせが来ないので、毎日1回集め直す（手でも回せる）。
+# 動くのは GitHub の上。エージェントの環境からの外部通信は増えない（エージェントは git push だけ）。
+# 鍵（Secrets の CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）がまだなければ、組み立てと検査までして、出さずに終わる。
+name: Cloudflare Pages に公開
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dist/index.html'
+      - 'data/games.json'
+      - 'deploy/**'
+      - 'tools/assemble.mjs'
+      - '.github/workflows/cloudflare.yml'
+  schedule:
+    - cron: '17 18 * * *'   # 毎日 3:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'dopa-games' }}
+      HAS_KEYS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: ランディングページを作り直してコミットと一致するか、テストに合格するかを見る
+        run: |
+          node tools/build.mjs
+          if ! git diff --quiet -- dist/index.html; then
+            echo "dist/index.html がコミットと違う。手元で node tools/build.mjs を回してコミットし直す"
+            exit 1
+          fi
+          node --test tests/
+
+      - name: 公開中のゲームの dist/index.html を各ゲームの main から集めて、サイトを組み立てる
+        run: |
+          for slug in $(node tools/assemble.mjs --list); do
+            git clone --quiet --depth 1 --filter=blob:none --sparse --branch main "https://github.com/necoak/$slug.git" "_games/$slug"
+            git -C "_games/$slug" sparse-checkout set --no-cone /dist/index.html
+            git -C "_games/$slug" log -1 --format="$slug：%h（%cs）%s"
+          done
+          node tools/assemble.mjs --games _games --out _site
+
+      - name: 鍵がなければ、ここで止める
+        if: env.HAS_KEYS != 'true'
+        run: echo "::notice::Cloudflare の鍵（Secrets の CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）がまだないので、組み立てまでで止めた。手順は docs/publishing.md"
+
+      - name: Cloudflare のプロジェクトがなければ作る（あればエラーになるが、そのまま進む）
+        if: env.HAS_KEYS == 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages project create ${{ env.CF_PROJECT }} --production-branch=main
+
+      - name: 公開
+        if: env.HAS_KEYS == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages deploy _site --project-name=${{ env.CF_PROJECT }} --branch=main --commit-dirty=true
