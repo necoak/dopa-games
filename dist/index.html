@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ドパシリーズ：1タップで1年が進む、スロットで育てる縦画面の小さなゲーム。">
+<meta name="theme-color" content="#14233d">
+<title>ドパシリーズ</title>
+<style>
+:root {
+  --sky: #d9f1ff;
+  --sky-deep: #b7def7;
+  --ink: #14233d;
+  --ink-dim: #45546c;
+  --paper: #ffffff;
+  --gold: #ffc229;
+  --gold-ink: #3a2200;
+  --live: #08743a;
+  --font: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --col: 32rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--sky);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ヒーロー：ドパ＋リール1本。ここだけが派手 */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 2.5rem 1.25rem 2rem;
+  padding-top: max(2.5rem, env(safe-area-inset-top));
+}
+.hero-title {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  font-size: clamp(3.5rem, 19vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.reel {
+  --h: 1.3em;
+  display: inline-block;
+  width: 1.3em;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border: .09em solid var(--gold);
+  border-radius: .16em;
+  box-shadow: inset 0 .12em .14em rgba(20, 35, 61, .35), inset 0 -.12em .14em rgba(20, 35, 61, .35);
+}
+.reel-strip { display: flex; flex-direction: column; will-change: transform; }
+.reel-strip > span {
+  display: flex; align-items: center; justify-content: center;
+  height: calc(var(--h) - .18em);
+}
+.reel.stopped { animation: flash .5s ease-out 1; }
+@keyframes flash { 0% { border-color: var(--paper); } 100% { border-color: var(--gold); } }
+.hero-lead { margin: 1.25rem auto 0; word-break: keep-all; max-width: var(--col); font-size: 1.05rem; color: #dbe6f5; }
+.hero-result { min-height: 3.25rem; margin-top: 1rem; }
+.hero-result p { margin: 0; color: #dbe6f5; }
+.spin {
+  margin-top: .75rem;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--paper);
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  padding: .4rem 1.1rem;
+  cursor: pointer;
+}
+.spin:hover { border-color: var(--paper); }
+
+/* ボタン */
+.play {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-radius: .6rem;
+  padding: .55rem 1.2rem;
+  box-shadow: 0 .2rem 0 #c88f00;
+}
+.play:active { transform: translateY(.15rem); box-shadow: 0 .05rem 0 #c88f00; }
+
+/* ゲームの一覧 */
+main { max-width: var(--col); margin: 0 auto; padding: 0 1rem 2rem; }
+h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
+.game-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.game {
+  background: var(--paper);
+  border-radius: 1rem;
+  padding: 1rem;
+  border-bottom: .3rem solid var(--sky-deep);
+}
+.game-head { display: flex; gap: .9rem; align-items: center; margin-bottom: .75rem; }
+.game-mark {
+  flex: none;
+  width: 4.5rem; height: 4.5rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.6rem; font-weight: 800;
+  color: var(--paper);
+  background: var(--c);
+  border-radius: .8rem;
+  box-shadow: inset 0 0 0 .22rem rgba(255, 255, 255, .35);
+}
+.game h3 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.game h3 small { font-size: .8rem; font-weight: 400; color: var(--ink-dim); margin-left: .4rem; }
+.game-tag { margin: .2rem 0 0; line-height: 1.5; }
+.game dl { margin: 0; font-size: .88rem; color: var(--ink-dim); display: grid; grid-template-columns: auto 1fr; gap: .1rem .75rem; }
+.game dt { font-weight: 700; }
+.game dd { margin: 0; }
+.game-foot { margin-top: .9rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.state { font-size: .85rem; font-weight: 700; }
+.state-published { color: var(--live); }
+.state-developing { color: var(--ink-dim); }
+.game.pick { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* 約束 */
+.promise dl { margin: 0; display: grid; gap: .9rem; }
+.promise dt { font-weight: 700; }
+.promise dd { margin: 0; color: var(--ink-dim); }
+
+.foot { max-width: var(--col); margin: 0 auto; padding: 1.5rem 1rem 2.5rem; font-size: .8rem; color: var(--ink-dim); border-top: 2px solid var(--sky-deep); }
+.foot p { margin: 0 0 .25rem; }
+
+@media (min-width: 40rem) {
+  .game-mark { width: 5.5rem; height: 5.5rem; font-size: 3.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip { transition: none !important; }
+  .reel.stopped { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1 class="hero-title" aria-label="ドパシリーズ">
+    <span class="hero-dopa" aria-hidden="true">ドパ</span>
+    <span class="reel" aria-hidden="true"><span class="reel-strip" id="reel-strip"><span>球</span></span></span>
+  </h1>
+  <p class="hero-lead">1タップで1年。<br>スロットで育てる、縦画面の小さなゲーム。</p>
+  <div class="hero-result" id="reel-result" aria-live="polite"><p><a class="play" href="../dopa-yakyu/">ドパ球で遊ぶ</a></p></div>
+  <button type="button" class="spin" id="spin" hidden>もう一回まわす</button>
+</header>
+
+<main>
+  <section class="games" aria-labelledby="games-h">
+    <h2 id="games-h">ゲーム</h2>
+    <ul class="game-list">
+      <li class="game" data-slug="dopa-yakyu" style="--c:#1d7a46">
+        <div class="game-head">
+          <div class="game-mark" aria-hidden="true">球</div>
+          <div>
+            <h3>ドパ球<small>ドパだま</small></h3>
+            <p class="game-tag">1タップで1年。小1からドラフト指名を目指す</p>
+          </div>
+        </div>
+        <dl>
+          <dt>1回</dt><dd>約3〜5分</dd>
+          <dt>目標</dt><dd>高校・大学・社会人のどれかのドラフトで指名されて入団する</dd>
+          <dt>残るもの</dt><dd>入団した選手がチームメイトになり、次の選手を後押しする</dd>
+        </dl>
+        <div class="game-foot"><a class="play" href="../dopa-yakyu/">ドパ球で遊ぶ</a><span class="state state-published">公開中　ver 0.1</span></div>
+      </li>
+      <li class="game" data-slug="dopa-manzai" style="--c:#d45d00">
+        <div class="game-head">
+          <div class="game-mark" aria-hidden="true">漫</div>
+          <div>
+            <h3>ドパ漫<small>ドパまん</small></h3>
+            <p class="game-tag">1大会3分。札でコンビを仕上げ、審査員7人の点に泣く</p>
+          </div>
+        </div>
+        <dl>
+          <dt>1回</dt><dd>約3分</dd>
+          <dt>目標</dt><dd>架空の大会「笑い納め杯」で優勝する</dd>
+          <dt>残るもの</dt><dd>決勝進出・優勝で新しいコンビの型が増える。名鑑に残る</dd>
+        </dl>
+        <div class="game-foot"><a class="play" href="../dopa-manzai/">ドパ漫で遊ぶ</a><span class="state state-published">公開中　ver 0.1</span></div>
+      </li>
+      <li class="game" data-slug="dopa-boxing" style="--c:#c8102e">
+        <div class="game-head">
+          <div class="game-mark" aria-hidden="true">拳</div>
+          <div>
+            <h3>ドパ拳<small>ドパけん</small></h3>
+            <p class="game-tag">半年に1回スロット。ジムと階級を選んで王座へ</p>
+          </div>
+        </div>
+        <dl>
+          <dt>1回</dt><dd>約5〜8分</dd>
+          <dt>目標</dt><dd>プロの王座（国内・環太平洋・世界のどれか）を獲る</dd>
+          <dt>残るもの</dt><dd>引退した選手がジムの先輩になり、次の選手を後押しする</dd>
+        </dl>
+        <div class="game-foot"><span class="state state-developing">開発中　ver 0.1</span></div>
+      </li>
+      <li class="game" data-slug="dopa-uta-gassen" style="--c:#6b2fb3">
+        <div class="game-head">
+          <div class="game-mark" aria-hidden="true">歌</div>
+          <div>
+            <h3>ドパ歌<small>ドパうた</small></h3>
+            <p class="game-tag">予算をやりくりして、大晦日の歌番組をつくる</p>
+          </div>
+        </div>
+        <dl>
+          <dt>1回</dt><dd>1年 約3〜5分。勇退か更迭まで続く</dd>
+          <dt>目標</dt><dd>毎年、目標視聴率に届いて他局を上回る</dd>
+          <dt>残るもの</dt><dd>歌手が年をまたいで育つ。殿堂に残る</dd>
+        </dl>
+        <div class="game-foot"><span class="state state-developing">開発中　ver 0.2</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="promise" aria-labelledby="promise-h">
+    <h2 id="promise-h">どのゲームも同じ遊び心地</h2>
+    <dl>
+      <div><dt>1タップで進む</dt><dd>押すたびにリールが止まり、止まった役の分だけ能力が伸びます。</dd></div>
+      <div><dt>スマホの縦画面</dt><dd>片手で、電車の中でも。1回は数分で終わります。</dd></div>
+      <div><dt>入れなくていい</dt><dd>ページを開けばそのまま遊べます。登録も通信もなく、記録は端末の中に残ります。</dd></div>
+      <div><dt>遊ぶほど積み上がる</dt><dd>育てた選手やコンビが名鑑に残り、次の回を後押しします。</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>ドパシリーズ。登場する大会・団体・人物の名前はすべて架空です。</p>
+  <p>一覧の更新：2026-12-19</p>
+</footer>
+<script id="games-data" type="application/json">{"games":[{"slug":"dopa-yakyu","name":"ドパ球","kanji":"球","status":"published","pagesPath":"../dopa-yakyu/","listed":true},{"slug":"dopa-boxing","name":"ドパ拳","kanji":"拳","status":"developing","pagesPath":null,"listed":true},{"slug":"dopa-uta-gassen","name":"ドパ歌","kanji":"歌","status":"developing","pagesPath":null,"listed":true},{"slug":"dopa-manzai","name":"ドパ漫","kanji":"漫","status":"published","pagesPath":"../dopa-manzai/","listed":true}]}</script>
+<script>
+// リール1本の演出。JS がなくても一覧は読める（ここは飾りと「どれで遊ぶか」の提案だけ）。
+(function () {
+  'use strict';
+  var data;
+  try { data = JSON.parse(document.getElementById('games-data').textContent); } catch (e) { return; }
+  var games = data.games.filter(function (g) { return g.listed; });
+  var strip = document.getElementById('reel-strip');
+  var reel = strip && strip.parentNode;
+  var result = document.getElementById('reel-result');
+  var button = document.getElementById('spin');
+  if (!strip || !games.length) return;
+
+  var LOOPS = 6;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var spinning = false;
+
+  strip.textContent = '';
+  for (var l = 0; l < LOOPS; l++) {
+    games.forEach(function (g) {
+      var s = document.createElement('span');
+      s.textContent = g.kanji;
+      strip.appendChild(s);
+    });
+  }
+
+  function cellHeight() { return strip.firstChild.getBoundingClientRect().height; }
+
+  function show(g) {
+    result.textContent = '';
+    var p = document.createElement('p');
+    if (g.status === 'published' && g.pagesPath) {
+      var a = document.createElement('a');
+      a.className = 'play';
+      a.href = g.pagesPath;
+      a.textContent = g.name + 'で遊ぶ';
+      p.appendChild(a);
+    } else {
+      p.textContent = g.name + 'はいま作っています。';
+    }
+    result.appendChild(p);
+    document.querySelectorAll('.game').forEach(function (el) {
+      el.classList.toggle('pick', el.getAttribute('data-slug') === g.slug);
+    });
+  }
+
+  function spin(prefer) {
+    if (spinning) return;
+    spinning = true;
+    reel.classList.remove('stopped');
+    var pool = prefer ? games.filter(prefer) : games;
+    if (!pool.length) pool = games;
+    var g = pool[Math.floor(Math.random() * pool.length)];
+    var target = (LOOPS - 1) * games.length + games.indexOf(g);
+    var h = cellHeight();
+    strip.style.transition = 'none';
+    strip.style.transform = 'translateY(0)';
+    void strip.offsetHeight;
+    strip.style.transition = reduce ? 'none' : 'transform 1.6s cubic-bezier(.15,.7,.25,1.08)';
+    strip.style.transform = 'translateY(' + (-target * h) + 'px)';
+    var done = function () {
+      spinning = false;
+      reel.classList.add('stopped');
+      show(g);
+    };
+    if (reduce) done(); else setTimeout(done, 1650);
+  }
+
+  button.hidden = false;
+  button.addEventListener('click', function () { spin(); });
+  // 初めの1回は、公開中のゲームに止める
+  spin(function (g) { return g.status === 'published'; });
+})();
+</script>
+</body>
+</html>

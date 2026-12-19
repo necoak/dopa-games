@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ドパシリーズ：1タップで1年が進む、スロットで育てる縦画面の小さなゲーム。">
+<meta name="theme-color" content="#14233d">
+<title>ドパシリーズ</title>
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1 class="hero-title" aria-label="ドパシリーズ">
+    <span class="hero-dopa" aria-hidden="true">ドパ</span>
+    <span class="reel" aria-hidden="true"><span class="reel-strip" id="reel-strip">{{REEL}}</span></span>
+  </h1>
+  <p class="hero-lead">1タップで1年。<br>スロットで育てる、縦画面の小さなゲーム。</p>
+  <div class="hero-result" id="reel-result" aria-live="polite">{{RESULT}}</div>
+  <button type="button" class="spin" id="spin" hidden>もう一回まわす</button>
+</header>
+
+<main>
+  <section class="games" aria-labelledby="games-h">
+    <h2 id="games-h">ゲーム</h2>
+    <ul class="game-list">
+{{GAMES}}
+    </ul>
+  </section>
+
+  <section class="promise" aria-labelledby="promise-h">
+    <h2 id="promise-h">どのゲームも同じ遊び心地</h2>
+    <dl>
+      <div><dt>1タップで進む</dt><dd>押すたびにリールが止まり、止まった役の分だけ能力が伸びます。</dd></div>
+      <div><dt>スマホの縦画面</dt><dd>片手で、電車の中でも。1回は数分で終わります。</dd></div>
+      <div><dt>入れなくていい</dt><dd>ページを開けばそのまま遊べます。登録も通信もなく、記録は端末の中に残ります。</dd></div>
+      <div><dt>遊ぶほど積み上がる</dt><dd>育てた選手やコンビが名鑑に残り、次の回を後押しします。</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>ドパシリーズ。登場する大会・団体・人物の名前はすべて架空です。</p>
+  <p>一覧の更新：{{AS_OF}}</p>
+</footer>
+<script id="games-data" type="application/json">{{DATA}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

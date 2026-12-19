@@ -1,0 +1,140 @@
+:root {
+  --sky: #d9f1ff;
+  --sky-deep: #b7def7;
+  --ink: #14233d;
+  --ink-dim: #45546c;
+  --paper: #ffffff;
+  --gold: #ffc229;
+  --gold-ink: #3a2200;
+  --live: #08743a;
+  --font: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --col: 32rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--sky);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ヒーロー：ドパ＋リール1本。ここだけが派手 */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 2.5rem 1.25rem 2rem;
+  padding-top: max(2.5rem, env(safe-area-inset-top));
+}
+.hero-title {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  font-size: clamp(3.5rem, 19vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+.reel {
+  --h: 1.3em;
+  display: inline-block;
+  width: 1.3em;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border: .09em solid var(--gold);
+  border-radius: .16em;
+  box-shadow: inset 0 .12em .14em rgba(20, 35, 61, .35), inset 0 -.12em .14em rgba(20, 35, 61, .35);
+}
+.reel-strip { display: flex; flex-direction: column; will-change: transform; }
+.reel-strip > span {
+  display: flex; align-items: center; justify-content: center;
+  height: calc(var(--h) - .18em);
+}
+.reel.stopped { animation: flash .5s ease-out 1; }
+@keyframes flash { 0% { border-color: var(--paper); } 100% { border-color: var(--gold); } }
+.hero-lead { margin: 1.25rem auto 0; word-break: keep-all; max-width: var(--col); font-size: 1.05rem; color: #dbe6f5; }
+.hero-result { min-height: 3.25rem; margin-top: 1rem; }
+.hero-result p { margin: 0; color: #dbe6f5; }
+.spin {
+  margin-top: .75rem;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--paper);
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  padding: .4rem 1.1rem;
+  cursor: pointer;
+}
+.spin:hover { border-color: var(--paper); }
+
+/* ボタン */
+.play {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-radius: .6rem;
+  padding: .55rem 1.2rem;
+  box-shadow: 0 .2rem 0 #c88f00;
+}
+.play:active { transform: translateY(.15rem); box-shadow: 0 .05rem 0 #c88f00; }
+
+/* ゲームの一覧 */
+main { max-width: var(--col); margin: 0 auto; padding: 0 1rem 2rem; }
+h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
+.game-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.game {
+  background: var(--paper);
+  border-radius: 1rem;
+  padding: 1rem;
+  border-bottom: .3rem solid var(--sky-deep);
+}
+.game-head { display: flex; gap: .9rem; align-items: center; margin-bottom: .75rem; }
+.game-mark {
+  flex: none;
+  width: 4.5rem; height: 4.5rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.6rem; font-weight: 800;
+  color: var(--paper);
+  background: var(--c);
+  border-radius: .8rem;
+  box-shadow: inset 0 0 0 .22rem rgba(255, 255, 255, .35);
+}
+.game h3 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.game h3 small { font-size: .8rem; font-weight: 400; color: var(--ink-dim); margin-left: .4rem; }
+.game-tag { margin: .2rem 0 0; line-height: 1.5; }
+.game dl { margin: 0; font-size: .88rem; color: var(--ink-dim); display: grid; grid-template-columns: auto 1fr; gap: .1rem .75rem; }
+.game dt { font-weight: 700; }
+.game dd { margin: 0; }
+.game-foot { margin-top: .9rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.state { font-size: .85rem; font-weight: 700; }
+.state-published { color: var(--live); }
+.state-developing { color: var(--ink-dim); }
+.game.pick { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* 約束 */
+.promise dl { margin: 0; display: grid; gap: .9rem; }
+.promise dt { font-weight: 700; }
+.promise dd { margin: 0; color: var(--ink-dim); }
+
+.foot { max-width: var(--col); margin: 0 auto; padding: 1.5rem 1rem 2.5rem; font-size: .8rem; color: var(--ink-dim); border-top: 2px solid var(--sky-deep); }
+.foot p { margin: 0 0 .25rem; }
+
+@media (min-width: 40rem) {
+  .game-mark { width: 5.5rem; height: 5.5rem; font-size: 3.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-strip { transition: none !important; }
+  .reel.stopped { animation: none; }
+}
