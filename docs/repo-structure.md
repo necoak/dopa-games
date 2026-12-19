@@ -47,6 +47,7 @@ dopa-games/
     ├── repo-structure.md      この文書
     ├── new-game.md            新作の始め方（企画 → リポジトリ → 公開 → ハブへの登録）
     ├── publishing.md          公開のしかた（Cloudflare Pages）、引っ越し、ハブの更新
+    ├── cloudflare-guide.html  公開の手順書（アカウント・トークン・鍵の管理・困ったとき）
     ├── decisions.md           シリーズをまたぐ決定（G-番号）と S-番号の案内
     └── ideas/
         ├── README.md          企画案の一覧、物差し、評価の記録

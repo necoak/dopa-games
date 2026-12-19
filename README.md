@@ -31,6 +31,7 @@
 | 各リポジトリの中の構成と、持ち主 | [docs/repo-structure.md](docs/repo-structure.md) |
 | 新しいゲームを始める手順（企画からハブへの登録まで） | [docs/new-game.md](docs/new-game.md) |
 | 公開のしかた（Cloudflare Pages）と、GitHub Pages からの引っ越し | [docs/publishing.md](docs/publishing.md) |
+| Cloudflare のアカウント・API トークン・GitHub の鍵の管理・最初の公開の手順書（ブラウザで開く） | [docs/cloudflare-guide.html](docs/cloudflare-guide.html) |
 | シリーズをまたぐ決定（G-番号）と、テンプレートの決まり（S-番号）の場所 | [docs/decisions.md](docs/decisions.md) |
 
 ## コマンド

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ドパシリーズ 公開手順書（Cloudflare Pages）</title>
+<style>
+  :root {
+    --ink: #14233d; --sub: #50607a; --line: #d6e0ec; --bg: #eef6fc; --card: #ffffff;
+    --navy: #14233d; --gold: #ffc229; --gold-ink: #3a2200; --blue: #1f5fa8; --orange: #c75d12; --green: #1f7a43; --red: #b8262d;
+    --code: #0f1a2b;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.8; font-size: 15.5px; }
+  header.hero { background: var(--navy); color: #fff; padding: 32px 20px 26px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .hero h1 { margin: 0 0 6px; font-size: 26px; }
+  .hero p { margin: 4px 0; color: #d3def0; }
+  .hero .url { display: inline-block; margin-top: 8px; background: #fff; color: var(--ink); border: 3px solid var(--gold); border-radius: 10px; padding: 4px 12px; font-family: var(--mono); font-size: 14px; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 28px; padding: 24px 20px 80px; }
+  main { min-width: 0; }
+  nav.toc { position: sticky; top: 16px; align-self: start; font-size: 14px; }
+  nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: t; }
+  nav.toc li { counter-increment: t; }
+  nav.toc a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+  nav.toc a::before { content: counter(t) ". "; color: var(--sub); }
+  nav.toc a:hover { background: #dcebf8; }
+  nav.toc a.key { font-weight: 700; }
+  .progress { margin: 0 0 12px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .bar { height: 8px; background: #e2eaf3; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s; }
+  main section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 22px; }
+  main section.keys { border: 2px solid var(--gold); }
+  h2 { margin: 0 0 12px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+  h2 .no { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 15px; flex: none; }
+  h3 { font-size: 16.5px; margin: 22px 0 8px; }
+  p { margin: 8px 0; }
+  a { color: var(--blue); }
+  .who { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; margin-left: auto; white-space: nowrap; }
+  .who.user { background: #fff1e6; color: #9a4610; border: 1px solid #f1c7a3; }
+  .who.auto { background: #e7f1fb; color: #18548a; border: 1px solid #b7d4ee; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef4fa; font-weight: 600; }
+  td code { overflow-wrap: anywhere; }
+  code { font-family: var(--mono); font-size: .92em; background: #edf2f8; padding: 1px 5px; border-radius: 5px; }
+  .codebox { position: relative; margin: 10px 0 14px; }
+  .codebox .label { font-size: 12px; color: var(--sub); margin-bottom: 3px; }
+  pre { margin: 0; background: var(--code); color: #e3ebf5; padding: 12px 16px; border-radius: 10px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; }
+  .copy { position: absolute; top: 22px; right: 8px; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid #3a4c60; background: #1c2a3a; color: #d9e6f2; cursor: pointer; }
+  .copy:hover { background: #26384c; }
+  .note, .warn, .ok, .danger { border-left: 4px solid; padding: 10px 14px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 14.5px; }
+  .note { border-color: var(--blue); background: #edf4fc; }
+  .warn { border-color: var(--orange); background: #fff4eb; }
+  .ok { border-color: var(--green); background: #ecf7f0; }
+  .danger { border-color: var(--red); background: #fdeeee; }
+  .note b:first-child, .warn b:first-child, .ok b:first-child, .danger b:first-child { display: block; margin-bottom: 2px; }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 10px 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 6px 0 6px 40px; border-bottom: 1px dashed var(--line); }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 4px; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: #e1ecf8; color: var(--navy); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  label.chk { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+  label.chk input { margin-top: 6px; width: 17px; height: 17px; flex: none; accent-color: var(--green); }
+  label.chk.done span { color: var(--sub); text-decoration: line-through; text-decoration-color: #9fb0c0; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+  .flow .box { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fafcff; font-size: 14px; position: relative; }
+  .flow .box b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+  .flow .box:not(:last-child)::after { content: "▶"; position: absolute; right: -12px; top: 40%; color: var(--gold); font-size: 12px; }
+  .flow .box.hot { border-color: var(--gold); background: #fffaea; }
+  .tree { font-family: var(--mono); font-size: 13.5px; background: #f4f8fc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; white-space: pre; overflow-x: auto; }
+  footer { color: var(--sub); font-size: 13px; text-align: center; padding: 0 20px 40px; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; padding: 16px 12px 60px; }
+    nav.toc { position: static; }
+    main section { padding: 18px 16px; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .flow .box::after { display: none; }
+    h2 { flex-wrap: wrap; }
+    th, td { padding: 6px 7px; }
+  }
+  @media print { nav.toc, .copy, .progress { display: none; } .layout { grid-template-columns: 1fr; } main section { break-inside: avoid; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>ドパシリーズ 公開手順書：Cloudflare Pages</h1>
+    <p>ランディングページと公開中のゲームを、1つのサイトにまとめて Cloudflare Pages に出すための手順です。アカウントの作成から、鍵の管理、ふだんの運用までを書いています。</p>
+    <p>作成 2026-12-19。決定 G-07（独自ドメインなし・プロジェクト1つ）。仕組みの説明は <code>docs/publishing.md</code></p>
+    <span class="url">dopa-games.pages.dev/dopa-yakyu/</span>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="目次">
+    <div class="progress">チェックの進み具合 <b id="pct">0%</b><div class="bar"><i id="barfill"></i></div></div>
+    <ol>
+      <li><a href="#s-shape">全体の形</a></li>
+      <li><a href="#s-decide">先に決めること</a></li>
+      <li><a href="#s-account">Cloudflare のアカウント</a></li>
+      <li><a href="#s-token">API トークンを作る</a></li>
+      <li><a href="#s-accountid">アカウント ID を控える</a></li>
+      <li><a href="#s-github">GitHub に鍵を入れる</a></li>
+      <li><a href="#s-first">最初の公開</a></li>
+      <li><a href="#s-check">確かめる</a></li>
+      <li><a href="#s-keys" class="key">鍵の管理</a></li>
+      <li><a href="#s-ops">ふだんの運用</a></li>
+      <li><a href="#s-move">GitHub Pages からの引っ越し</a></li>
+      <li><a href="#s-trouble">困ったとき</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="note"><b>画面の名前について</b>Cloudflare と GitHub の管理画面は、ときどき名前や置き場所が変わります。この手順書の名前で見つからないときは、画面の上の検索や、近い名前のメニューを探してください。</div>
+
+    <section id="s-shape">
+      <h2><span class="no">1</span>全体の形</h2>
+      <div class="flow">
+        <div class="box"><b>ゲームを作る</b>各ゲームのリポジトリで作り、<code>main</code> に <code>dist/index.html</code> を入れる</div>
+        <div class="box"><b>集めて組み立てる</b><code>dopa-games</code> の GitHub Actions が、公開中のゲームを集めて1つのサイトにする</div>
+        <div class="box hot"><b>Cloudflare に出す</b>GitHub の Secrets に入れた鍵で、Actions が Cloudflare Pages に送る</div>
+        <div class="box"><b>遊ぶ</b><code>dopa-games.pages.dev</code> を開く</div>
+      </div>
+      <div class="tree">dopa-games.pages.dev/
+├── /                  ランディングページ（dopa-games の dist/index.html）
+├── /dopa-yakyu/       ドパ球（dopa-yakyu の main の dist/index.html）
+└── /dopa-manzai/      ドパ漫（dopa-manzai の main の dist/index.html）</div>
+      <table>
+        <tr><th>いつ出るか</th><td><code>dopa-games</code> の <code>main</code> が変わったとき、毎日 3:17（日本時間）、Actions の画面から手で回したとき</td></tr>
+        <tr><th>費用</th><td>0円（Cloudflare の無料プラン。独自ドメインは取らない）</td></tr>
+        <tr><th>守り</th><td>全ページに「外へ通信させない」設定（CSP）を付ける。ゲームの中に外部へのリンクが紛れていれば、組み立ての段階で止まる</td></tr>
+        <tr><th>人がすること</th><td>アカウントを作る、鍵を作って GitHub に入れる、最初の1回を回して確かめる。そのあとは、ふだん何もしなくてよい</td></tr>
+        <tr><th>エージェントがすること</th><td><code>git push</code> だけ。Cloudflare には直接つながない。鍵にも触れない</td></tr>
+      </table>
+      <div class="ok"><b>仕組みはもう入っています</b><code>main</code> の <code>22d2b0d</code> で、Actions が「組み立てと検査」まで動くことを確かめました（鍵がないので、公開の手前で止まっています）。残りは、この手順書の 3〜8 の人の作業だけです。</div>
+    </section>
+
+    <section id="s-decide">
+      <h2><span class="no">2</span>先に決めること<span class="who user">あなた</span></h2>
+      <table>
+        <tr><th>決めること</th><th>中身</th></tr>
+        <tr><td>プロジェクトの名前</td><td>URL の <code>&lt;名前&gt;.pages.dev</code> になります。決めておいた名前は <code>dopa-games</code>。英小文字・数字・ハイフンだけ。ほかの人が使っていると、その名前は使えません（7節で確かめます）</td></tr>
+        <tr><td>URL を変えないこと</td><td>保存（名鑑）は URL のドメインごとに分かれます。<b>一度公開して人に教えたら、名前を変えない</b>でください。変えると、遊んでいる人の名鑑が消えたように見えます</td></tr>
+      </table>
+      <label class="chk"><input type="checkbox" data-k="decide-name"><span>プロジェクトの名前を決めた（ふつうは <code>dopa-games</code> のまま）</span></label>
+    </section>
+
+    <section id="s-account">
+      <h2><span class="no">3</span>Cloudflare のアカウント<span class="who user">あなた</span></h2>
+      <ol class="steps">
+        <li><a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com/sign-up</a> を開き、メールアドレスとパスワードで登録する</li>
+        <li>届いたメールのリンクを押して、メールアドレスを確かめる</li>
+        <li>「ドメインを追加しますか」のような案内が出ても、<b>ドメインは足さない</b>（このやり方では要りません）。飛ばしてダッシュボードへ進む</li>
+        <li>右上の人のアイコン →「My Profile」→「Authentication」で、<b>2段階認証（Two-Factor Authentication）を有効にする</b>。スマホの認証アプリで読み取り、出てきた予備のコード（Backup codes）はパスワードの管理アプリなどに保管する</li>
+      </ol>
+      <div class="note"><b>無料のままで使えます</b>Pages はプランを選ばなくても無料の範囲で使えます。支払い方法の登録は要りません（求められたら、そこで手を止めて相談してください）。</div>
+      <label class="chk"><input type="checkbox" data-k="acc-made"><span>アカウントを作り、メールアドレスを確かめた</span></label>
+      <label class="chk"><input type="checkbox" data-k="acc-2fa"><span>2段階認証を有効にし、予備のコードを保管した</span></label>
+      <label class="chk"><input type="checkbox" data-k="acc-gh2fa"><span>GitHub のアカウントも2段階認証になっている（鍵を入れる側なので）</span></label>
+    </section>
+
+    <section id="s-token">
+      <h2><span class="no">4</span>API トークンを作る<span class="who user">あなた</span></h2>
+      <p>GitHub の Actions が、あなたの代わりに Cloudflare へ公開するための鍵です。<b>Pages の公開だけができる、いちばん小さい権限</b>で作ります。</p>
+      <ol class="steps">
+        <li>右上の人のアイコン →「My Profile」→「API Tokens」を開く</li>
+        <li>「Create Token」を押す</li>
+        <li>いちばん下の「Custom token」の「Get started」を押す（ひな形は使わない。ひな形は権限が広い）</li>
+        <li><b>Token name</b>：<code>dopa-games GitHub Actions</code>（あとで見て分かる名前）</li>
+        <li><b>Permissions</b>：1行だけにする。左から <code>Account</code> ／ <code>Cloudflare Pages</code> ／ <code>Edit</code></li>
+        <li><b>Account Resources</b>：<code>Include</code> ／ 自分のアカウント（<code>All accounts</code> にしない）</li>
+        <li><b>Client IP Address Filtering</b>：空のまま（GitHub の Actions は毎回ちがう場所から動くので、絞れません）</li>
+        <li><b>TTL</b>（有効期限）：1年後の日付を入れる。期限の少し前に作り直す（9節）。カレンダーに予定を入れておく</li>
+        <li>「Continue to summary」→ 中身を確かめて「Create Token」</li>
+        <li>出てきたトークンの文字列を、<b>すぐ6節で GitHub に入れる</b>。この画面を閉じると、二度と表示されません</li>
+      </ol>
+      <div class="danger"><b>トークンを貼ってはいけない場所</b>チャット（Claude を含む）、メール、メモアプリ、GitHub の issue やコミット、リポジトリのファイル、スクリーンショット。入れてよいのは GitHub の Secrets だけです。もし貼ってしまったら、9節の「漏れたとき」をすぐ行ってください。</div>
+      <label class="chk"><input type="checkbox" data-k="tok-made"><span>Pages の Edit だけの Custom token を、期限付きで作った</span></label>
+      <label class="chk"><input type="checkbox" data-k="tok-cal"><span>期限の少し前に「トークンを作り直す」予定をカレンダーに入れた</span></label>
+    </section>
+
+    <section id="s-accountid">
+      <h2><span class="no">5</span>アカウント ID を控える<span class="who user">あなた</span></h2>
+      <p>どのアカウントに公開するかを Actions に伝える ID です（32文字の英数字）。見つけ方はどれでも同じものが出ます。</p>
+      <ul>
+        <li>ダッシュボードの左のメニュー「Workers &amp; Pages」を開き、右側に出る「Account ID」の横のコピーを押す</li>
+        <li>またはダッシュボードを開いたときのブラウザのアドレス <code>dash.cloudflare.com/&lt;ここ&gt;/...</code> の部分</li>
+      </ul>
+      <p>アカウント ID だけでは何もできませんが、この手順では鍵と同じ扱い（Secrets）にします。</p>
+      <label class="chk"><input type="checkbox" data-k="aid"><span>アカウント ID をコピーした</span></label>
+    </section>
+
+    <section id="s-github">
+      <h2><span class="no">6</span>GitHub に鍵を入れる<span class="who user">あなた</span></h2>
+      <ol class="steps">
+        <li>GitHub で <code>necoak/dopa-games</code> を開く</li>
+        <li>「Settings」→ 左の「Secrets and variables」→「Actions」</li>
+        <li>「Secrets」のタブで「New repository secret」を押し、次の2つを1つずつ足す。名前は1文字でも違うと読まれないので、コピーして使う</li>
+      </ol>
+      <div class="codebox"><div class="label">1つめの Name（Secret にはトークンの文字列）</div><button type="button" class="copy">コピー</button><pre>CLOUDFLARE_API_TOKEN</pre></div>
+      <div class="codebox"><div class="label">2つめの Name（Secret にはアカウント ID）</div><button type="button" class="copy">コピー</button><pre>CLOUDFLARE_ACCOUNT_ID</pre></div>
+      <p>入れたあと、一覧に2つの名前が並べば済みです。中身は、入れたあとは誰にも（あなたにも）表示されません。</p>
+      <div class="note"><b>名前を <code>dopa-games</code> 以外にしたいとき</b>「Variables」のタブで「New repository variable」を押し、Name を <code>CF_PAGES_PROJECT</code>、Value を決めた名前にします。<code>dopa-games</code> のままなら、Variables は何も足さなくてよい。</div>
+      <div class="codebox"><div class="label">Variables の Name（名前を変えるときだけ）</div><button type="button" class="copy">コピー</button><pre>CF_PAGES_PROJECT</pre></div>
+      <label class="chk"><input type="checkbox" data-k="gh-token"><span>Secrets に CLOUDFLARE_API_TOKEN を入れた</span></label>
+      <label class="chk"><input type="checkbox" data-k="gh-aid"><span>Secrets に CLOUDFLARE_ACCOUNT_ID を入れた</span></label>
+    </section>
+
+    <section id="s-first">
+      <h2><span class="no">7</span>最初の公開<span class="who user">あなた</span><span class="who auto">Actions</span></h2>
+      <ol class="steps">
+        <li><code>necoak/dopa-games</code> の「Actions」タブを開く</li>
+        <li>左の一覧から「Cloudflare Pages に公開」を選ぶ</li>
+        <li>右の「Run workflow」→ ブランチは <code>main</code> のまま →「Run workflow」</li>
+        <li>1〜2分待ち、緑のチェックになるのを見る。開くと手順ごとの結果が見える</li>
+      </ol>
+      <table>
+        <tr><th>手順</th><th>1回目に出てよいもの</th></tr>
+        <tr><td>ランディングページを作り直して…テストに合格するかを見る</td><td>成功</td></tr>
+        <tr><td>公開中のゲームの dist/index.html を…組み立てる</td><td>成功。ログに <code>dopa-yakyu：…</code> <code>dopa-manzai：…</code> と、どのコミットを取ったかが出る</td></tr>
+        <tr><td>鍵がなければ、ここで止める</td><td>飛ばされる（鍵が入っているので）</td></tr>
+        <tr><td>Cloudflare のプロジェクトがなければ作る</td><td>1回目は成功。2回目からは「もうある」のエラーになるが、そのまま進む作り（正常）</td></tr>
+        <tr><td>公開</td><td>成功。ログの最後に公開した URL が出る</td></tr>
+      </table>
+      <p>次に Cloudflare のダッシュボードの「Workers &amp; Pages」で、プロジェクトを開きます。上に出ている URL が、これからずっと使う URL です。</p>
+      <div class="warn"><b>名前が使われていたとき</b>プロジェクトを作る手順が失敗し、公開の手順も「プロジェクトがない」で失敗します。6節の <code>CF_PAGES_PROJECT</code> に別の名前（例：<code>dopa-series</code>）を入れて、もう一度 Run workflow を押してください。</div>
+      <label class="chk"><input type="checkbox" data-k="run1"><span>Run workflow で緑のチェックになった</span></label>
+      <label class="chk"><input type="checkbox" data-k="url"><span>Cloudflare でプロジェクトの URL を確かめ、控えた</span></label>
+      <label class="chk"><input type="checkbox" data-k="tell"><span>決まった URL を Claude に伝えた（<code>docs/publishing.md</code> と一覧に書くため。URL は鍵ではないので、伝えてよい）</span></label>
+    </section>
+
+    <section id="s-check">
+      <h2><span class="no">8</span>確かめる<span class="who user">あなた</span></h2>
+      <h3>パソコンのブラウザで</h3>
+      <label class="chk"><input type="checkbox" data-k="pc-top"><span><code>&lt;URL&gt;/</code> でランディングページが開き、リールが回って止まる</span></label>
+      <label class="chk"><input type="checkbox" data-k="pc-links"><span>「ドパ球で遊ぶ」「ドパ漫で遊ぶ」で、それぞれのゲームが開く</span></label>
+      <label class="chk"><input type="checkbox" data-k="pc-test"><span>自己テスト入りの <code>&lt;URL&gt;/dopa-yakyu/index.test.html</code> は開けない（404。配っていないことの確かめ）</span></label>
+      <h3>スマホの実機で（ここがいちばん大事）</h3>
+      <label class="chk"><input type="checkbox" data-k="sp-ios"><span>iPhone の Safari で、ドパ球を1年以上進められる</span></label>
+      <label class="chk"><input type="checkbox" data-k="sp-manzai"><span>ドパ漫を1大会、最後まで遊べる</span></label>
+      <label class="chk"><input type="checkbox" data-k="sp-save"><span>ページを閉じて開き直しても、名鑑が残っている</span></label>
+      <label class="chk"><input type="checkbox" data-k="sp-share"><span>ドパ球の結果の画像（共有）が出る</span></label>
+      <label class="chk"><input type="checkbox" data-k="sp-android"><span>（あれば）Android の Chrome でも開ける</span></label>
+      <p>おかしなところがあれば、画面の様子をそのまま Claude に伝えてください（鍵は伝えない）。</p>
+    </section>
+
+    <section id="s-keys" class="keys">
+      <h2><span class="no">9</span>鍵の管理（GitHub）<span class="who user">あなた</span></h2>
+      <h3>Secrets と Variables の違い</h3>
+      <table>
+        <tr><th></th><th>Secrets</th><th>Variables</th></tr>
+        <tr><th>入れるもの</th><td>鍵（<code>CLOUDFLARE_API_TOKEN</code>、<code>CLOUDFLARE_ACCOUNT_ID</code>）</td><td>秘密でない設定（<code>CF_PAGES_PROJECT</code>）</td></tr>
+        <tr><th>あとで見られるか</th><td>見られない。上書きか削除だけ</td><td>誰でも見られる（リポジトリが公開なので）</td></tr>
+        <tr><th>Actions のログ</th><td>値が出そうになると <code>***</code> に伏せられる</td><td>そのまま出る</td></tr>
+        <tr><th>使えるのは</th><td>このリポジトリのワークフローだけ</td><td>同じ</td></tr>
+      </table>
+
+      <h3>誰が鍵を使えるか</h3>
+      <ul>
+        <li><b>このリポジトリに書き込める人</b>は、ワークフローを書き換えて鍵を使えます。書き込める人（Settings →「Collaborators」）を、あなただけにしておいてください</li>
+        <li>ほかの人がフォークから送る PR には、鍵は渡りません。それに、このワークフローは PR では動きません（<code>main</code> への push、毎日、手で回したときだけ）</li>
+        <li>鍵を受け取るのは、Cloudflare が出している <code>cloudflare/wrangler-action</code> だけです。ワークフローに知らない action が足されていないか、変更を見るときに気にしてください</li>
+        <li>Claude（エージェント）は、鍵の中身を読めませんし、読みません。鍵を入れる・替えるのは、いつもあなたです</li>
+      </ul>
+
+      <h3>ふだん気をつけること</h3>
+      <label class="chk"><input type="checkbox" data-k="k-place"><span>鍵は GitHub の Secrets にだけある（チャット・メモ・ファイル・スクリーンショットにない）</span></label>
+      <label class="chk"><input type="checkbox" data-k="k-collab"><span>リポジトリに書き込める人が、自分だけになっている</span></label>
+      <label class="chk"><input type="checkbox" data-k="k-2fa"><span>Cloudflare と GitHub の両方が2段階認証になっている</span></label>
+
+      <h3>期限が来る前に作り直す（年に1回）</h3>
+      <ol class="steps">
+        <li>Cloudflare で、4節と同じ手順で新しいトークンを作る（名前に年を入れると区別しやすい。例：<code>dopa-games GitHub Actions 2027</code>）</li>
+        <li>GitHub の Secrets で <code>CLOUDFLARE_API_TOKEN</code> の鉛筆のマーク（Update）を押し、新しいトークンで上書きする</li>
+        <li>Actions で Run workflow を押し、緑になるのを見る</li>
+        <li>Cloudflare の「API Tokens」で、古いトークンの「…」→「Delete」</li>
+      </ol>
+      <div class="note"><b>期限が切れてしまったら</b>毎日の公開の「公開」の手順が、認証のエラーで赤くなります（サイトは前の版のまま残り、遊べなくなることはありません）。上の手順で作り直せば戻ります。</div>
+
+      <h3>漏れたとき（貼ってしまった・見られたかもしれない）</h3>
+      <div class="danger"><b>まず止める。調べるのはそのあと</b>
+        <ol class="steps">
+          <li>Cloudflare の「API Tokens」で、そのトークンの「…」→「Roll」（同じ設定で中身だけ作り直す）か「Delete」を押す。これで古い文字列は使えなくなる</li>
+          <li>Roll した新しい文字列（Delete なら新しく作ったトークン）で、GitHub の Secrets を上書きする</li>
+          <li>Actions で Run workflow を押し、緑になるのを見る</li>
+          <li>Cloudflare のプロジェクトの「Deployments」に、自分の知らない公開がないかを見る。あれば、自分の公開の版に戻す（10節「戻す」）</li>
+          <li>貼ってしまった場所（チャットやメモ）から消す。消しても、1 で無効にしてあるので大丈夫</li>
+        </ol>
+      </div>
+      <p>このトークンでできるのは、あなたのアカウントの Pages の公開だけです（4節で権限を絞ったため）。ほかのサービスや支払いには触れません。</p>
+
+      <h3>使わなくなったら</h3>
+      <p>Cloudflare でトークンを Delete し、GitHub の Secrets から2つを削除します。サイトは残り、毎日の公開だけが「鍵がない」で止まります（失敗にはなりません）。</p>
+    </section>
+
+    <section id="s-ops">
+      <h2><span class="no">10</span>ふだんの運用</h2>
+      <table>
+        <tr><th>したいこと</th><th>すること</th></tr>
+        <tr><td>ゲームの直しを出す</td><td>そのゲームの <code>main</code> に入れる。遅くとも翌朝 3:17 に出る。すぐ出したいときは、<code>dopa-games</code> の Actions で Run workflow</td></tr>
+        <tr><td>新しいゲームを公開する</td><td>そのゲームの <code>main</code> に <code>dist/index.html</code> を入れ、リポジトリを Public にする。そのあと Claude に「ハブで公開中にして」と頼む（<code>data/games.json</code> を <code>published</code> にすると、次の公開から <code>/dopa-&lt;名前&gt;/</code> に出る）</td></tr>
+        <tr><td>ランディングページを直す</td><td>Claude に頼む。<code>dopa-games</code> の <code>main</code> に入ると、自動で出る</td></tr>
+        <tr><td>戻す</td><td>Cloudflare のプロジェクトの「Deployments」で、戻したい版の「…」→「Rollback」。次の自動の公開で、また <code>main</code> の中身に戻るので、原因はリポジトリの側で直す</td></tr>
+        <tr><td>公開の結果を見る</td><td><code>dopa-games</code> の Actions。赤いものがあれば、12節の表を見る</td></tr>
+      </table>
+      <h3>費用と枠の目安</h3>
+      <ul>
+        <li>無料。公開は1日1回と、変更のたびの数回で、月に数十回ほど</li>
+        <li>Cloudflare 側ではビルドしない（組み立ては GitHub の上）。1つのファイルの大きさの上限（25MB 前後）にも、いまのゲーム（最大で約700KB）は遠い</li>
+        <li>GitHub の Actions も、公開リポジトリなら無料</li>
+      </ul>
+    </section>
+
+    <section id="s-move">
+      <h2><span class="no">11</span>GitHub Pages からの引っ越し</h2>
+      <p>ドパ球とドパ漫は、いまも <code>necoak.github.io/dopa-&lt;名前&gt;/</code> で公開しています。新しい URL では、<b>名鑑は空から始まります</b>（保存は URL ごとに分かれるため）。</p>
+      <label class="chk"><input type="checkbox" data-k="mv-check"><span>新しい URL で遊べることを実機で確かめた（8節）</span></label>
+      <label class="chk"><input type="checkbox" data-k="mv-share"><span>これからは新しい URL だけを人に教える</span></label>
+      <label class="chk"><input type="checkbox" data-k="mv-notice"><span>古い URL に「引っ越しました」の案内を出すかを決めた（ドパ漫は大会の放送 12-20 のあと。各ゲームのセッションで作る）</span></label>
+      <label class="chk"><input type="checkbox" data-k="mv-stop"><span>古い GitHub Pages を止めるか、残すかを決めた（残せば、そこで遊び続ける人の名鑑は消えない）</span></label>
+    </section>
+
+    <section id="s-trouble">
+      <h2><span class="no">12</span>困ったとき</h2>
+      <table>
+        <tr><th>起きたこと</th><th>わけ</th><th>すること</th></tr>
+        <tr><td>「公開」が skipped（灰色）で、何も出ない</td><td>鍵が読めていない</td><td>Secrets の名前が <code>CLOUDFLARE_API_TOKEN</code>・<code>CLOUDFLARE_ACCOUNT_ID</code> と1文字も違わないかを見る。Variables のタブに入れていないかも見る</td></tr>
+        <tr><td>「公開」が赤で、Authentication error と出る</td><td>トークンが違う、期限切れ、権限が足りない</td><td>4節のとおり Pages の Edit で作り直し、Secrets を上書きする</td></tr>
+        <tr><td>「プロジェクトがなければ作る」が赤</td><td>2回目以降は「もうある」で赤くなるのが正常。1回目なら、名前が使われているか、アカウント ID が違う</td><td>次の「公開」が緑なら気にしない。公開も赤なら、<code>CF_PAGES_PROJECT</code> で別の名前にする</td></tr>
+        <tr><td>「組み立てる」が赤で、<code>http(s):// の参照がある</code></td><td>ゲームの <code>dist/index.html</code> に外部へのリンクが入った</td><td>そのゲームのリポジトリで直す（ゲームの決まりでも禁止のもの）</td></tr>
+        <tr><td>「組み立てる」が赤で、<code>がない（公開中なのに取れていない）</code></td><td>公開中にしたゲームの <code>main</code> に <code>dist/index.html</code> がない、またはリポジトリが非公開</td><td>ゲームの <code>main</code> とリポジトリの公開の設定を見る</td></tr>
+        <tr><td>「作り直して…テスト」が赤</td><td>ランディングページの直しのコミットが足りない</td><td>Claude に、そのログを見せて直しを頼む</td></tr>
+        <tr><td>ゲームの直しが出てこない</td><td>毎日の公開の前、またはブラウザに古い版が残っている</td><td>Run workflow を押す。スマホではページを開き直す</td></tr>
+        <tr><td>ゲームの画面が真っ白</td><td>CSP（外への通信止め）にゲームが引っかかった可能性</td><td>パソコンのブラウザの開発者ツールの「Console」に赤い行が出ていないかを見て、その文を Claude に伝える</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<footer>ドパシリーズ 公開手順書。チェックの進み具合は、このブラウザの中にだけ残ります。</footer>
+<script>
+(function () {
+  var KEY = 'dopagames.cloudflareGuide.v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-k]'));
+  function render() {
+    var n = 0;
+    boxes.forEach(function (b) { b.parentNode.classList.toggle('done', b.checked); if (b.checked) n++; });
+    var pct = boxes.length ? Math.round(n * 100 / boxes.length) : 0;
+    document.getElementById('pct').textContent = pct + '%（' + n + '/' + boxes.length + '）';
+    document.getElementById('barfill').style.width = pct + '%';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.dataset.k];
+    b.addEventListener('change', function () {
+      state[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 保存できなくても使える */ }
+      render();
+    });
+  });
+  render();
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.parentNode.querySelector('pre');
+      var text = pre ? pre.textContent : '';
+      function done(ok) { btn.textContent = ok ? 'コピーしました' : 'コピーできません'; setTimeout(function () { btn.textContent = 'コピー'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        try { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); done(document.execCommand('copy')); document.body.removeChild(ta); } catch (e) { done(false); }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

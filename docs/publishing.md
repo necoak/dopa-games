@@ -46,6 +46,8 @@ node tools/assemble.mjs --games <ゲームを並べたフォルダ> --out _site
 
 ## 最初の公開（ユーザーがすること）
 
+画面ごとのくわしい手順、鍵の管理（作り直し・漏れたとき）、困ったときの表は、手順書 [cloudflare-guide.html](cloudflare-guide.html) にあります。ここは短い版です。
+
 1. **Cloudflare のアカウントを作る**（無料）
 2. **APIトークンを作る**：Cloudflare のダッシュボードの「My Profile → API Tokens → Create Token」で、「Custom token」を選び、権限を **Account・Cloudflare Pages・Edit** だけにする
 3. **アカウントIDを控える**：ダッシュボードの「Workers & Pages」の画面の右側に出る
