@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadData, render } from '../tools/build.mjs';
+import { loadData, render, REPO_LINK } from '../tools/build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -32,9 +32,14 @@ test('dist/index.html はコミットしたデータから作り直したもの�
   assert.equal(read('dist/index.html'), render(data), 'node tools/build.mjs を回してからコミットする');
 });
 
-test('ランディングページに外部への参照がない', () => {
+test('ランディングページの外部への参照は、シリーズのリポジトリへのリンクだけ（G-08）', () => {
   const html = read('dist/index.html');
-  assert.doesNotMatch(html, /https?:\/\//i);
+  const urls = [...html.matchAll(/https?:\/\/[^"'\s<>)]*/gi)].map((m) => m[0]);
+  assert.ok(urls.length > 0, 'リポジトリへのリンクがない');
+  for (const u of urls) assert.match(u, REPO_LINK, `許していない外部参照：${u}`);
+  const linked = [...html.matchAll(/<a [^>]*href="(https:[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(linked.length, urls.length, '外部の URL は <a href> の中にだけ置く（src や文の中に置かない）');
+  assert.doesNotMatch(html, /\bsrc\s*=\s*["']https?:/i);
   assert.doesNotMatch(html, /(src|href)\s*=\s*["']\/\//i, 'プロトコル相対の参照');
   assert.doesNotMatch(html, /@import|url\(/i, 'CSS からの読み込み');
 });
@@ -44,6 +49,7 @@ test('一覧に出す作品はすべてページに載り、公開中は遊ぶ�
   for (const g of data.games.filter((x) => x.listed)) {
     assert.ok(html.includes(`data-slug="${g.slug}"`), `${g.slug} のカードがない`);
     if (g.status === 'published') assert.ok(html.includes(`href="${g.pagesPath}"`), `${g.slug} の遊ぶリンクがない`);
+    assert.ok(html.includes(`href="https://github.com/${g.repo}"`), `${g.slug} のリポジトリへのリンクがない`);
   }
 });
 

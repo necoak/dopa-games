@@ -91,7 +91,7 @@
     <h1>ドパシリーズ 公開手順書：Cloudflare Pages</h1>
     <p>ランディングページと公開中のゲームを、1つのサイトにまとめて Cloudflare Pages に出すための手順です。アカウントの作成から、鍵の管理、ふだんの運用までを書いています。</p>
     <p>作成 2026-12-19。決定 G-07（独自ドメインなし・プロジェクト1つ）。仕組みの説明は <code>docs/publishing.md</code></p>
-    <span class="url">dopa-games.pages.dev/dopa-yakyu/</span>
+    <span class="url">dopa-games.pages.dev</span>
   </div>
 </header>
 
@@ -136,7 +136,7 @@
         <tr><th>人がすること</th><td>アカウントを作る、鍵を作って GitHub に入れる、最初の1回を回して確かめる。そのあとは、ふだん何もしなくてよい</td></tr>
         <tr><th>エージェントがすること</th><td><code>git push</code> だけ。Cloudflare には直接つながない。鍵にも触れない</td></tr>
       </table>
-      <div class="ok"><b>仕組みはもう入っています</b><code>main</code> の <code>22d2b0d</code> で、Actions が「組み立てと検査」まで動くことを確かめました（鍵がないので、公開の手前で止まっています）。残りは、この手順書の 3〜8 の人の作業だけです。</div>
+      <div class="ok"><b>最初の公開は済みました（2026-12-19）</b>URL は <code>dopa-games.pages.dev</code> に決まりました。プロジェクト名 <code>dopa-games</code> がそのまま使えたので、<code>CF_PAGES_PROJECT</code> は要りません。残りは 8節の実機の確認と、11節の引っ越しです。</div>
     </section>
 
     <section id="s-decide">
@@ -167,15 +167,14 @@
       <h2><span class="no">4</span>API トークンを作る<span class="who user">あなた</span></h2>
       <p>GitHub の Actions が、あなたの代わりに Cloudflare へ公開するための鍵です。<b>Pages の公開だけができる、いちばん小さい権限</b>で作ります。</p>
       <ol class="steps">
-        <li>右上の人のアイコン →「My Profile」→「API Tokens」を開く</li>
-        <li>「Create Token」を押す</li>
-        <li>いちばん下の「Custom token」の「Get started」を押す（ひな形は使わない。ひな形は権限が広い）</li>
-        <li><b>Token name</b>：<code>dopa-games GitHub Actions</code>（あとで見て分かる名前）</li>
-        <li><b>Permissions</b>：1行だけにする。左から <code>Account</code> ／ <code>Cloudflare Pages</code> ／ <code>Edit</code></li>
-        <li><b>Account Resources</b>：<code>Include</code> ／ 自分のアカウント（<code>All accounts</code> にしない）</li>
-        <li><b>Client IP Address Filtering</b>：空のまま（GitHub の Actions は毎回ちがう場所から動くので、絞れません）</li>
-        <li><b>TTL</b>（有効期限）：1年後の日付を入れる。期限の少し前に作り直す（9節）。カレンダーに予定を入れておく</li>
-        <li>「Continue to summary」→ 中身を確かめて「Create Token」</li>
+        <li>右上の人のアイコン →「プロフィール」（My Profile）→ 左の「API 認証情報」→「<b>API トークン</b>」を開く。すぐ下の「API キー」は使わない（アカウント全体を操作できる強い鍵）</li>
+        <li>「トークンを作成」（Create Token）を押す</li>
+        <li><b>トークン名</b>：<code>dopa-games GitHub Actions</code>（あとで見て分かる名前）</li>
+        <li><b>ポリシー</b>：一覧のいちばん上の「<b>最初から作成</b>」（右に Custom と出ている行）を押す。ほかの行はひな形で、権限が広い（例：「Cloudflare Workers を編集する」は13件）</li>
+        <li>「アカウント ポリシーを編集」の枠で、左を「<b>含む</b>」、右を自分のアカウント（<code>…'s Account</code>）にする。「さらに追加する」は使わない</li>
+        <li>「<b>権限グループを検索...</b>」に <code>Pages</code> と入れ、「<b>Cloudflare Pages</b>」の「<b>編集</b>」を選ぶ（出てこなければ「開発者プラットフォーム」を開く）。右上の「すべて選択」は押さない。グループの右の数字の合計が 1 になっていればよい</li>
+        <li><b>トークンの有効期限</b>：1年後の日付にする。期限の少し前に作り直す（9節）。カレンダーに予定を入れておく</li>
+        <li>「トークンの概要」で、権限ポリシーが「<code>…'s Account アカウント全体</code>」「<code>Cloudflare Pages: 編集</code>」の2行だけ、IP アドレス フィルタリングが「すべての IP アドレスが許可されています」（GitHub の Actions は毎回ちがう場所から動くので、これでよい）になっているのを見て、「<b>トークンを作成する</b>」</li>
         <li>出てきたトークンの文字列を、<b>すぐ6節で GitHub に入れる</b>。この画面を閉じると、二度と表示されません</li>
       </ol>
       <div class="danger"><b>トークンを貼ってはいけない場所</b>チャット（Claude を含む）、メール、メモアプリ、GitHub の issue やコミット、リポジトリのファイル、スクリーンショット。入れてよいのは GitHub の Secrets だけです。もし貼ってしまったら、9節の「漏れたとき」をすぐ行ってください。</div>
@@ -187,8 +186,8 @@
       <h2><span class="no">5</span>アカウント ID を控える<span class="who user">あなた</span></h2>
       <p>どのアカウントに公開するかを Actions に伝える ID です（32文字の英数字）。見つけ方はどれでも同じものが出ます。</p>
       <ul>
-        <li>ダッシュボードの左のメニュー「Workers &amp; Pages」を開き、右側に出る「Account ID」の横のコピーを押す</li>
-        <li>またはダッシュボードを開いたときのブラウザのアドレス <code>dash.cloudflare.com/&lt;ここ&gt;/...</code> の部分</li>
+        <li>ダッシュボードを開いたときのブラウザのアドレス <code>dash.cloudflare.com/&lt;ここ&gt;/home</code> の、2つの <code>/</code> のあいだの32文字（<code>dash.cloudflare.com/</code> と <code>/home</code> は入れない）</li>
+        <li>または左のメニュー「Workers &amp; Pages」を開き、右側に出る「アカウント ID」の横のコピーを押す</li>
       </ul>
       <p>アカウント ID だけでは何もできませんが、この手順では鍵と同じ扱い（Secrets）にします。</p>
       <label class="chk"><input type="checkbox" data-k="aid"><span>アカウント ID をコピーした</span></label>
@@ -199,7 +198,7 @@
       <ol class="steps">
         <li>GitHub で <code>necoak/dopa-games</code> を開く</li>
         <li>「Settings」→ 左の「Secrets and variables」→「Actions」</li>
-        <li>「Secrets」のタブで「New repository secret」を押し、次の2つを1つずつ足す。名前は1文字でも違うと読まれないので、コピーして使う</li>
+        <li>「Secrets」のタブで「New repository secret」を押し、次の2つを<b>1つずつ、2回に分けて</b>足す。画面の欄は「Name」と「Secret」の2つだけ。Name に下の名前、Secret に中身を入れて「Add secret」。名前は1文字でも違うと読まれないので、コピーして使う。前後に空白や改行を入れない</li>
       </ol>
       <div class="codebox"><div class="label">1つめの Name（Secret にはトークンの文字列）</div><button type="button" class="copy">コピー</button><pre>CLOUDFLARE_API_TOKEN</pre></div>
       <div class="codebox"><div class="label">2つめの Name（Secret にはアカウント ID）</div><button type="button" class="copy">コピー</button><pre>CLOUDFLARE_ACCOUNT_ID</pre></div>

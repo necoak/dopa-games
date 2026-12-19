@@ -12,7 +12,7 @@
 | `/dopa-<名前>/` | 公開中のゲーム（`data/games.json` の `status` が `published`） | 各ゲームのリポジトリの `main` の `dist/index.html` だけ（自己テスト入りの `dist/index.test.html` は出さない） |
 | 全ページ | ヘッダー：CSP（`default-src 'none'`。外への通信をブラウザが止める）ほか | `deploy/_headers` |
 
-- URL：`https://<プロジェクト名>.pages.dev/`。プロジェクト名は `dopa-games`（GitHub の変数 `CF_PAGES_PROJECT` で変えられる）。名前が使われていたら別の名前にする
+- **URL：`https://dopa-games.pages.dev/`**（2026-12-19 に最初の公開。プロジェクト名 `dopa-games`。GitHub の変数 `CF_PAGES_PROJECT` は足していない）
 - **一度公開したURLは変えない**。保存（localStorage）はドメインごとに分かれるので、URLを変えると遊んでいる人の名鑑が新しいURLに引き継がれない
 - ランディングページからゲームへのリンクは相対（`../dopa-yakyu/`）。サイトの直下の `/dopa-yakyu/` に届く
 
@@ -24,6 +24,8 @@
 2. 公開中のゲームごとに、`main` の `dist/index.html` だけを取る（`git clone --sparse`）
 3. `node tools/assemble.mjs --games _games --out _site` でサイトを組み立てる。ゲームの HTML に `http(s)://` の参照があれば止める
 4. Cloudflare の鍵があれば `wrangler pages deploy` で出す。なければ組み立てまでで止める（失敗にしない）
+
+Actions の部品：`actions/checkout@v5`・`actions/setup-node@v5`（Node 24）、`cloudflare/wrangler-action@v3`（2026-12-19 の時点で Node 20 の古い形のまま。GitHub が Node 24 で動かしていて、警告が出るが公開には影響しない。新しい版が出たら上げる）。
 
 動くとき：このリポジトリの `main` で `dist/index.html`・`data/games.json`・`deploy/`・`tools/assemble.mjs`・ワークフローが変わったとき、毎日 3:17（日本時間。ゲームの `main` の更新を拾う）、手で回したとき。
 
@@ -56,13 +58,15 @@ node tools/assemble.mjs --games <ゲームを並べたフォルダ> --out _site
 6. **URLを確かめる**：Cloudflare の「Workers & Pages」でプロジェクトを開き、URL（`dopa-games.pages.dev` など）をスマホで開く。名前が使われていて別の名前を付けたいときは、GitHub の Variables に `CF_PAGES_PROJECT` を足して、5 からやり直す
 7. 決まったURLを、このファイルの「形」と `docs/catalog.md` に書く
 
+2026-12-19：1〜6 が済み、手で回した公開（workflow_dispatch）が成功した。プロジェクト `dopa-games` が作られ、3つのファイル（入口・ドパ球 `14cf558`・ドパ漫 `7bd9b69`）が送られた。実機での確認は、まだ
+
 ## 前の公開先（GitHub Pages）からの引っ越し
 
 ドパ球とドパ漫は `necoak.github.io/dopa-<名前>/` で公開中です。
 
 | # | すること | どこで | いつ |
 | --- | --- | --- | --- |
-| 1 | 新しいURLで遊べることを実機で確かめる | ユーザー | 最初の公開のあと |
+| 1 | 新しいURL（`dopa-games.pages.dev/dopa-<名前>/`）で遊べることを実機で確かめる | ユーザー | 最初の公開のあと |
 | 2 | 新しいURLだけを案内する（SNS などで古いURLを広めない） | ユーザー | 1 のあと |
 | 3 | 古いURLのタイトル画面に「引っ越しました」の案内を出すか決める。名鑑は引き継がれないことも書く。ゲームの中に `https://` を入れない決まりがあるので、案内は文字だけにするか、決まりに例外を足すかを決める | 各ゲームのリポジトリのセッション | ドパ漫は大会の放送（12-20）のあと |
 | 4 | 古い GitHub Pages を止めるか、残すかを決める（残すと、そこで遊び続ける人の名鑑は消えない） | ユーザー | 3 のあと |

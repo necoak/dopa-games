@@ -121,6 +121,9 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
 .state { font-size: .85rem; font-weight: 700; }
 .state-published { color: var(--live); }
 .state-developing { color: var(--ink-dim); }
+.repo { margin-left: auto; font-size: .85rem; color: var(--ink-dim); }
+.foot-repos { margin-top: .75rem !important; }
+.foot a { color: var(--ink-dim); }
 .game.pick { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* 約束 */

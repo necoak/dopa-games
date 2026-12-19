@@ -49,6 +49,20 @@ test('組み立て：公開中のゲームが取れていなければ止める',
   rmSync(dir, { recursive: true, force: true });
 });
 
+test('組み立て：ゲームの中のリポジトリへのリンクは許さない（例外はランディングページだけ）', () => {
+  const bad = publishedGames(data)[0].slug;
+  const dir = fixture((g) => `<!DOCTYPE html><html><body>${g.slug === bad ? `<a href="https://github.com/necoak/${g.slug}">x</a>` : 'ok'}</body></html>`);
+  assert.throws(() => assemble({ data, landing, headers, gamesDir: join(dir, 'games'), outDir: join(dir, 'site') }), new RegExp(bad));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('組み立て：ランディングページに、リポジトリ以外の外部リンクがあれば止める', () => {
+  const dir = fixture();
+  const evil = landing.replace('</footer>', '<a href="https://example.invalid/">x</a></footer>');
+  assert.throws(() => assemble({ data, landing: evil, headers, gamesDir: join(dir, 'games'), outDir: join(dir, 'site') }), /ランディングページ/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
 test("_headers：全ページに CSP（default-src 'none'、通信先の許可なし）", () => {
   const lines = headers.split('\n').filter((l) => !l.startsWith('#'));
   assert.equal(lines[0], '/*');

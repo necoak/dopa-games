@@ -130,6 +130,9 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
 .state { font-size: .85rem; font-weight: 700; }
 .state-published { color: var(--live); }
 .state-developing { color: var(--ink-dim); }
+.repo { margin-left: auto; font-size: .85rem; color: var(--ink-dim); }
+.foot-repos { margin-top: .75rem !important; }
+.foot a { color: var(--ink-dim); }
 .game.pick { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* 約束 */
@@ -177,7 +180,7 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
           <dt>目標</dt><dd>高校・大学・社会人のどれかのドラフトで指名されて入団する</dd>
           <dt>残るもの</dt><dd>入団した選手がチームメイトになり、次の選手を後押しする</dd>
         </dl>
-        <div class="game-foot"><a class="play" href="../dopa-yakyu/">ドパ球で遊ぶ</a><span class="state state-published">公開中　ver 0.1</span></div>
+        <div class="game-foot"><a class="play" href="../dopa-yakyu/">ドパ球で遊ぶ</a><span class="state state-published">公開中　ver 0.1</span><a class="repo" href="https://github.com/necoak/dopa-yakyu">GitHub で見る</a></div>
       </li>
       <li class="game" data-slug="dopa-manzai" style="--c:#d45d00">
         <div class="game-head">
@@ -192,7 +195,7 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
           <dt>目標</dt><dd>架空の大会「笑い納め杯」で優勝する</dd>
           <dt>残るもの</dt><dd>決勝進出・優勝で新しいコンビの型が増える。名鑑に残る</dd>
         </dl>
-        <div class="game-foot"><a class="play" href="../dopa-manzai/">ドパ漫で遊ぶ</a><span class="state state-published">公開中　ver 0.1</span></div>
+        <div class="game-foot"><a class="play" href="../dopa-manzai/">ドパ漫で遊ぶ</a><span class="state state-published">公開中　ver 0.1</span><a class="repo" href="https://github.com/necoak/dopa-manzai">GitHub で見る</a></div>
       </li>
       <li class="game" data-slug="dopa-boxing" style="--c:#c8102e">
         <div class="game-head">
@@ -207,7 +210,7 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
           <dt>目標</dt><dd>プロの王座（国内・環太平洋・世界のどれか）を獲る</dd>
           <dt>残るもの</dt><dd>引退した選手がジムの先輩になり、次の選手を後押しする</dd>
         </dl>
-        <div class="game-foot"><span class="state state-developing">開発中　ver 0.1</span></div>
+        <div class="game-foot"><span class="state state-developing">開発中　ver 0.1</span><a class="repo" href="https://github.com/necoak/dopa-boxing">GitHub で見る</a></div>
       </li>
       <li class="game" data-slug="dopa-uta-gassen" style="--c:#6b2fb3">
         <div class="game-head">
@@ -222,7 +225,7 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
           <dt>目標</dt><dd>毎年、目標視聴率に届いて他局を上回る</dd>
           <dt>残るもの</dt><dd>歌手が年をまたいで育つ。殿堂に残る</dd>
         </dl>
-        <div class="game-foot"><span class="state state-developing">開発中　ver 0.2</span></div>
+        <div class="game-foot"><span class="state state-developing">開発中　ver 0.2</span><a class="repo" href="https://github.com/necoak/dopa-uta-gassen">GitHub で見る</a></div>
       </li>
     </ul>
   </section>
@@ -241,6 +244,7 @@ h2 { font-size: 1.25rem; margin: 2.25rem 0 1rem; }
 <footer class="foot">
   <p>ドパシリーズ。登場する大会・団体・人物の名前はすべて架空です。</p>
   <p>一覧の更新：2026-12-19</p>
+  <p class="foot-repos">作っているところは GitHub で公開しています。<br><a href="https://github.com/necoak/dopa-games">このページと企画案（necoak/dopa-games）</a><br><a href="https://github.com/necoak/dopa-template">新作のテンプレート（necoak/dopa-template）</a></p>
 </footer>
 <script id="games-data" type="application/json">{"games":[{"slug":"dopa-yakyu","name":"ドパ球","kanji":"球","status":"published","pagesPath":"../dopa-yakyu/","listed":true},{"slug":"dopa-boxing","name":"ドパ拳","kanji":"拳","status":"developing","pagesPath":null,"listed":true},{"slug":"dopa-uta-gassen","name":"ドパ歌","kanji":"歌","status":"developing","pagesPath":null,"listed":true},{"slug":"dopa-manzai","name":"ドパ漫","kanji":"漫","status":"published","pagesPath":"../dopa-manzai/","listed":true}]}</script>
 <script>

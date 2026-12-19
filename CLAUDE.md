@@ -25,7 +25,7 @@
 - `npm install`、`npm ci`、`npx`、`pip install` を使わない。Node.js の標準機能だけで作る
 - CDN、Webフォント、外部画像を使わない。フォントは端末のシステムフォント
 - WebFetch、WebSearch、ブラウザのダウンロードを使わない
-- ランディングページに `http://` や `https://` の参照を入れない（`tests/site.test.mjs` で検査する）。ゲームへのリンクは相対（`../dopa-yakyu/`）
+- ランディングページに `http://` や `https://` の参照を入れない（`tests/site.test.mjs` で検査する）。ゲームへのリンクは相対（`../dopa-yakyu/`）。例外は、シリーズのリポジトリへのリンク `https://github.com/necoak/dopa-…` だけ（G-08）
 - 公開（Cloudflare Pages）は GitHub Actions が行う（G-07、`docs/publishing.md`）。エージェントは Cloudflare に直接つながない（wrangler を手元で使わない）。鍵はユーザーが GitHub の Secrets に入れる。チャットやファイルに書かない
 
 ## コマンド

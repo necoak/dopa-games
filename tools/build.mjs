@@ -9,6 +9,14 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// G-08：ランディングページから出てよい外部へのリンクは、シリーズの GitHub のリポジトリだけ
+export const REPO_LINK = /^https:\/\/github\.com\/necoak\/dopa-[a-z-]+$/;
+export function repoUrl(repo) {
+  const url = `https://github.com/${repo}`;
+  if (!REPO_LINK.test(url)) throw new Error(`リポジトリの名前がシリーズの形でない（${repo}）`);
+  return url;
+}
+
 const STATE = {
   published: '公開中',
   developing: '開発中',
@@ -37,7 +45,7 @@ function card(g) {
           <dt>目標</dt><dd>${esc(g.goal)}</dd>
           <dt>残るもの</dt><dd>${esc(g.carryOver)}</dd>
         </dl>
-        <div class="game-foot">${play}<span class="state state-${esc(g.status)}">${state}　ver ${esc(g.version)}</span></div>
+        <div class="game-foot">${play}<span class="state state-${esc(g.status)}">${state}　ver ${esc(g.version)}</span><a class="repo" href="${esc(repoUrl(g.repo))}">GitHub で見る</a></div>
       </li>`;
 }
 
@@ -54,7 +62,10 @@ export function render(data) {
   // JS に渡すのは表示に要るものだけ
   const pub = { games: games.map(({ slug, name, kanji, status, pagesPath, listed }) => ({ slug, name, kanji, status, pagesPath, listed })) };
   const json = JSON.stringify(pub).replace(/</g, '\\u003c');
-  const fill = { STYLE: read('site/style.css').trim(), SCRIPT: read('site/app.js').trim(), GAMES: sorted.map(card).join('\n'), REEL: reel, RESULT: result, DATA: json, AS_OF: esc(data.asOf) };
+  const hub = data.infra.find((x) => x.slug === 'dopa-games');
+  const tpl = data.infra.find((x) => x.slug === 'dopa-template');
+  const links = [hub && `<a href="${esc(repoUrl(hub.repo))}">このページと企画案（${esc(hub.repo)}）</a>`, tpl && `<a href="${esc(repoUrl(tpl.repo))}">新作のテンプレート（${esc(tpl.repo)}）</a>`].filter(Boolean).join('<br>');
+  const fill = { REPOS: links, STYLE: read('site/style.css').trim(), SCRIPT: read('site/app.js').trim(), GAMES: sorted.map(card).join('\n'), REEL: reel, RESULT: result, DATA: json, AS_OF: esc(data.asOf) };
   return read('site/index.template.html').replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
     if (!(k in fill)) throw new Error(`差し込み口 ${m} の中身がない`);
     return fill[k];

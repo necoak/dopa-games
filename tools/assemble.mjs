@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REPO_LINK } from './build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -15,10 +16,12 @@ export function publishedGames(data) {
 }
 
 // 配る HTML の検査。ゲームのリポジトリの静的チェックと同じ約束を、ここでもう一度見る
-export function checkHtml(name, html) {
+// allowRepoLinks：ランディングページだけ、シリーズのリポジトリへの <a href> を許す（G-08）
+export function checkHtml(name, html, { allowRepoLinks = false } = {}) {
   const problems = [];
   if (!/^<!DOCTYPE html>/i.test(html.trimStart())) problems.push('<!DOCTYPE html> で始まっていない');
-  if (/https?:\/\//i.test(html)) problems.push('http(s):// の参照がある');
+  const body = allowRepoLinks ? html.replace(/<a ([^>]*)href="([^"]+)"/g, (m, a, u) => (REPO_LINK.test(u) ? `<a ${a}href=""` : m)) : html;
+  if (/https?:\/\//i.test(body)) problems.push('http(s):// の参照がある');
   if (/(src|href)\s*=\s*["']\/\//i.test(html)) problems.push('プロトコル相対の参照がある');
   if (problems.length) throw new Error(`${name}: ${problems.join('、')}`);
 }
@@ -26,7 +29,7 @@ export function checkHtml(name, html) {
 export function assemble({ data, landing, headers, gamesDir, outDir }) {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  checkHtml('ランディングページ', landing);
+  checkHtml('ランディングページ', landing, { allowRepoLinks: true });
   writeFileSync(join(outDir, 'index.html'), landing);
   if (!/Content-Security-Policy:.*default-src 'none'/.test(headers)) throw new Error("_headers に default-src 'none' の CSP がない");
   writeFileSync(join(outDir, '_headers'), headers);

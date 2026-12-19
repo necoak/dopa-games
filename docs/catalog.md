@@ -6,14 +6,14 @@
 
 ## ゲーム
 
-公開先は Cloudflare Pages（`<プロジェクト名>.pages.dev/dopa-<名前>/`）に移す途中です（G-07、[publishing.md](publishing.md)）。最初の公開が済むまでは、下の GitHub Pages のURLが動いています。
+公開先は Cloudflare Pages の **`dopa-games.pages.dev`** です（G-07、2026-12-19 に最初の公開。[publishing.md](publishing.md)）。ゲームは `dopa-games.pages.dev/dopa-<名前>/`。下の表の GitHub Pages のURLも、引っ越しが済むまで動いています（そこで遊んだ名鑑は新しいURLに引き継がれない）。
 
 | 作品 | 題材 | 状態 | 版 | 公開先（いま） | リポジトリ | 既定のブランチ | 進み具合 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ドパ球（ドパだま） | 野球 | 公開中 | 0.1 | `necoak.github.io/dopa-yakyu/` | `necoak/dopa-yakyu` | `main` | M0〜M15 完了・公開中。M16（ゲームの調整 Q1〜Q4）が進行中 |
+| ドパ球（ドパだま） | 野球 | 公開中 | 0.1 | `dopa-games.pages.dev/dopa-yakyu/`（古い：`necoak.github.io/dopa-yakyu/`） | `necoak/dopa-yakyu` | `main` | M0〜M15 完了・公開中。M16（ゲームの調整 Q1〜Q4）が進行中 |
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
 | ドパ歌（ドパうた） | 大晦日の歌番組 | 開発中 | 0.2 | — | `necoak/dopa-uta-gassen` | `claude/stoic-ramanujan-ygdohk` | M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち |
-| ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 0.1 | `necoak.github.io/dopa-manzai/` | `necoak/dopa-manzai` | `claude/ecstatic-davinci-b9vleh` | 0.1 を公開中（M1 完了）。0.2「結成10年物語」を M2 で開発中 |
+| ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 0.1 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `claude/ecstatic-davinci-b9vleh` | 0.1 を公開中（M1 完了）。0.2「結成10年物語」を M2 で開発中 |
 
 ## 土台
 
@@ -28,7 +28,7 @@
 
 - 1タップで1年。小1〜社会人まで最長18スピン、約3〜5分。ドラフトで指名されて入団すればクリア
 - シリーズの最初の作品で、体制（PO・PM・qa・e2e など）と品質ゲートはここで生まれた。テンプレートより前から作っているので、`template.json` はない
-- 公開：GitHub Pages（2026-12-08 にユーザーが決めた。比較の資料と Cloudflare Pages の手順書はそのリポジトリの `docs/publish/`）。Cloudflare Pages に移す途中（G-07）
+- 公開：GitHub Pages（2026-12-08 にユーザーが決めた。比較の資料と Cloudflare Pages の手順書はそのリポジトリの `docs/publish/`）。2026-12-19 から Cloudflare Pages（`dopa-games.pages.dev/dopa-yakyu/`）にも出している（G-07）
 
 ### ドパ拳
 
