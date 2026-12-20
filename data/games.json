@@ -74,13 +74,13 @@
       "goal": "結成10年目までに、架空の大会「笑い納め杯」で優勝する",
       "carryOver": "その後の人生のエンディングと持ち味が図鑑に残る。芸風が解放される",
       "status": "published",
-      "version": "1.0",
+      "version": "1.0.1",
       "pagesPath": "../dopa-manzai/",
       "listed": true,
       "repo": "necoak/dopa-manzai",
       "defaultBranch": "main",
       "template": "1.0.0（2026-12-19）",
-      "progress": "1.0「結成10年物語」を公開中（M2 完了）"
+      "progress": "1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した）"
     }
   ],
   "infra": [
