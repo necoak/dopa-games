@@ -1,6 +1,6 @@
 # 作品の一覧
 
-時点：2026-12-19（`data/games.json` の `asOf`）
+時点：2026-12-20（`data/games.json` の `asOf`）
 
 **進み具合の正は、各リポジトリの `docs/status.md`**。ここは要約です。マイルストーンが進んだら、`data/games.json` と一緒にここを直します（[publishing.md](publishing.md) の「ハブの更新」）。
 
@@ -13,7 +13,7 @@
 | ドパ球（ドパだま） | 野球 | 公開中 | 0.1 | `dopa-games.pages.dev/dopa-yakyu/`（古い：`necoak.github.io/dopa-yakyu/`） | `necoak/dopa-yakyu` | `main` | M0〜M15 完了・公開中。M16（ゲームの調整 Q1〜Q4）が進行中 |
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
 | ドパ歌（ドパうた） | 大晦日の歌番組 | 開発中 | 0.2 | — | `necoak/dopa-uta-gassen` | `claude/stoic-ramanujan-ygdohk` | M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち |
-| ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 0.1 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `claude/ecstatic-davinci-b9vleh` | 0.1 を公開中（M1 完了）。0.2「結成10年物語」を M2 で開発中 |
+| ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 1.0 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `main` | 1.0「結成10年物語」を公開中（M2 完了） |
 
 ## 土台
 
@@ -46,4 +46,5 @@
 
 - 架空の「笑い納め杯」を1大会3分で勝ち抜く育成ローグライト。12-20 の大会の放送に合わせて 2026-12-19 に作って公開した
 - 企画は5案を比べて選んだ（[ideas/README.md](ideas/README.md) の「評価の記録」）
-- 0.2 は「結成10年物語」（ガチャで組んだコンビを10年以内に優勝させる）。公開中の 0.1 は、0.2 ができるまで出したまま
+- 0.2 で「結成10年物語」（ガチャで組んだコンビを10年以内に優勝させる育成）に作り直し、2026-12-20 に 1.0 として公開した（`main` の `1ef5b74`）。版の目印（G-09）とタイトルのシリーズへのリンク・引っ越しの案内（G-10）も入った
+- 変更履歴は、そのリポジトリの `docs/changelog.md`
