@@ -26,7 +26,7 @@
 - `npm install`、`npm ci`、`npx`、`pip install` を使わない。Node.js の標準機能だけで作る
 - CDN、Webフォント、外部画像を使わない。フォントは端末のシステムフォント
 - WebFetch、WebSearch、ブラウザのダウンロードを使わない
-- ランディングページに `http://` や `https://` の参照を入れない（`tests/site.test.mjs` で検査する）。ゲームへのリンクは相対（`../dopa-yakyu/`）。例外は、シリーズのリポジトリへのリンク `https://github.com/necoak/dopa-…` だけ（G-08）
+- ランディングページに `http://` や `https://` の参照を入れない（`tests/site.test.mjs` で検査する）。ゲームへのリンクは相対（`../dopa-yakyu/`）。例外は、シリーズのリポジトリへのリンク `https://github.com/necoak/dopa-…`（G-08）と、カード（OGP）の `<meta>` の中の公開先 `https://dopa-games.pages.dev/…`（G-11）だけ
 - 公開（Cloudflare Pages）は GitHub Actions が行う（G-07、`docs/publishing.md`）。エージェントは Cloudflare に直接つながない（wrangler を手元で使わない）。鍵はユーザーが GitHub の Secrets に入れる。チャットやファイルに書かない
 
 ## コマンド
@@ -36,6 +36,7 @@
 | ランディングページを作る | `node tools/build.mjs` |
 | 検査 | `node --test tests/` |
 | 公開するサイトを組み立てる（ゲームの `dist/` を並べたフォルダから） | `node tools/assemble.mjs --games <dir> --out _site` |
+| カード（OGP）の画像を作り直す（作品が増えた・紹介文を変えたとき。入っている Chromium を使う） | `node tools/og/shoot.mjs` |
 
 `data/games.json` か `site/` を変えたら、`node tools/build.mjs` を回して `dist/index.html` も一緒にコミットする。コミットの前に `node --test tests/` を通す。
 

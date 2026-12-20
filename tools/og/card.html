@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- URL を貼ったときのカード（OGP、G-11）の画像の元。1200×630。tools/og/shoot.mjs が #<JSON> を付けて開き、写す -->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { font-family: "IPAPGothic", "IPAGothic", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #fff; }
+.card { position: relative; width: 1200px; height: 630px; background: var(--c); overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 28px, transparent 28px 56px); }
+.card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 18% 50%, rgba(255,255,255,.18), transparent 55%); }
+.in { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; gap: 64px; padding: 0 80px; }
+.reel { flex: none; width: 330px; height: 430px; border-radius: 36px; background: #fff; box-shadow: 0 0 0 14px rgba(0,0,0,.18), 0 24px 0 rgba(0,0,0,.2); display: grid; grid-template-rows: 1fr 2fr 1fr; overflow: hidden; }
+.reel span { display: grid; place-items: center; color: var(--c); font-weight: 700; }
+.reel .ghost { font-size: 96px; opacity: .18; }
+.reel .main { font-size: 230px; border-top: 6px solid var(--c); border-bottom: 6px solid var(--c); background: #fffbea; }
+.txt { flex: 1; min-width: 0; }
+.name { font-size: 132px; font-weight: 700; letter-spacing: .02em; line-height: 1; text-shadow: 0 6px 0 rgba(0,0,0,.2); }
+.name small { font-size: 40px; margin-left: 20px; opacity: .85; letter-spacing: .1em; vertical-align: middle; }
+.tag { margin-top: 30px; font-size: 46px; font-weight: 700; line-height: 1.35; }
+.chips { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+.chips b { font-size: 30px; padding: 10px 22px; border-radius: 999px; background: rgba(0,0,0,.25); }
+.url { position: absolute; z-index: 1; right: 48px; bottom: 34px; font-size: 28px; opacity: .9; letter-spacing: .03em; }
+/* 入口 */
+.hub { --c: #14233d; }
+.hub .in { flex-direction: column; justify-content: center; gap: 0; padding: 0 70px; align-items: flex-start; }
+.hub-row { display: flex; align-items: center; gap: 22px; }
+.hub-dopa { font-size: 150px; font-weight: 700; margin-right: 10px; text-shadow: 0 6px 0 rgba(0,0,0,.35); }
+.mini { width: 168px; height: 210px; border-radius: 26px; background: #fff; display: grid; place-items: center; font-size: 132px; font-weight: 700; color: var(--k); box-shadow: 0 0 0 10px var(--k), 0 16px 0 rgba(0,0,0,.35); }
+.hub .tag { margin-top: 56px; font-size: 52px; }
+.hub .chips { margin-top: 26px; }
+.hub .chips b { background: rgba(255,255,255,.14); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const chips = (a) => `<div class="chips">${a.map((x) => `<b>${esc(x)}</b>`).join('')}</div>`;
+document.getElementById('root').innerHTML = d.hub
+  ? `<div class="card hub"><div class="in">
+      <div class="hub-row"><span class="hub-dopa">ドパ</span>${d.games.map((g) => `<span class="mini" style="--k:${esc(g.color)}">${esc(g.kanji)}</span>`).join('')}</div>
+      <p class="tag">1タップで1年。スロットで育てる小さなゲーム</p>
+      ${chips(['無料', '登録なし', 'スマホの縦画面', '1回 数分'])}
+    </div><p class="url">${esc(d.url)}</p></div>`
+  : `<div class="card" style="--c:${esc(d.color)}"><div class="in">
+      <div class="reel"><span class="ghost">${esc(d.prev)}</span><span class="main">${esc(d.kanji)}</span><span class="ghost">${esc(d.next)}</span></div>
+      <div class="txt"><h1 class="name">${esc(d.name)}<small>${esc(d.reading)}</small></h1>
+      <p class="tag">${esc(d.tagline)}</p>
+      ${chips([`1回 ${d.playTime}`, '無料・登録なし', 'スマホの縦画面'])}</div>
+    </div><p class="url">${esc(d.url)}</p></div>`;
+</script>
+</body>
+</html>

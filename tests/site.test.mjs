@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadData, render, REPO_LINK } from '../tools/build.mjs';
+import { loadData, render, REPO_LINK, OGP_URL, OGP_META } from '../tools/build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -33,8 +33,18 @@ test('dist/index.html はコミットしたデータから作り直したもの�
   assert.equal(read('dist/index.html'), render(data), 'node tools/build.mjs を回してからコミットする');
 });
 
-test('ランディングページの外部への参照は、シリーズのリポジトリへのリンクだけ（G-08）', () => {
+test('カード（OGP、G-11）：入口のカードの URL は公開先だけで、<meta> の中にだけある', () => {
   const html = read('dist/index.html');
+  const metas = [...html.matchAll(OGP_META)];
+  assert.ok(metas.some((m) => m[0].includes('og:image')), 'og:image がない');
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  for (const m of metas) assert.match(m[3], OGP_URL, `公開先でない URL：${m[3]}`);
+  assert.ok(existsSync(join(root, 'deploy/og/dopa-games.png')), '入口のカードの画像 deploy/og/dopa-games.png がない');
+  for (const g of data.games.filter((x) => x.status === 'published')) assert.ok(existsSync(join(root, `deploy/og/${g.slug}.png`)), `${g.slug} のカードの画像がない`);
+});
+
+test('ランディングページの外部への参照は、シリーズのリポジトリへのリンクと、カードの <meta> だけ（G-08・G-11）', () => {
+  const html = read('dist/index.html').replace(OGP_META, '');
   const urls = [...html.matchAll(/https?:\/\/[^"'\s<>)]*/gi)].map((m) => m[0]);
   assert.ok(urls.length > 0, 'リポジトリへのリンクがない');
   for (const u of urls) assert.match(u, REPO_LINK, `許していない外部参照：${u}`);

@@ -11,6 +11,41 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 // G-08：ランディングページから出てよい外部へのリンクは、シリーズの GitHub のリポジトリだけ
 export const REPO_LINK = /^https:\/\/github\.com\/necoak\/dopa-[a-z-]+$/;
+// G-11：URL を貼ったときのカード（OGP）。<meta> の content にだけ、公開先の絶対 URL を書いてよい
+// （og:image と og:url は絶対 URL でないと効かない。<meta> はページから通信しないので CSP は変えない）
+export const SITE_URL = 'https://dopa-games.pages.dev';
+export const OGP_URL = /^https:\/\/dopa-games\.pages\.dev\/([a-z-]+\/)*([a-z0-9-]+\.png)?$/;
+export const OGP_META = /<meta (property|name)="(og|twitter):[a-z:_]+" content="(https:[^"]*)">/g;
+
+// カードの <meta> 群。page は { path: '' か 'dopa-manzai/', image: 'og/dopa-manzai.png', title, description }
+export function ogpTags({ path, image, title, description }) {
+  const url = `${SITE_URL}/${path}`;
+  const img = `${SITE_URL}/${image}`;
+  for (const u of [url, img]) if (!OGP_URL.test(u)) throw new Error(`OGP の URL が公開先の形でない（${u}）`);
+  return [
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'ドパシリーズ'],
+    ['property', 'og:locale', 'ja_JP'],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:url', url],
+    ['property', 'og:image', img],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['name', 'twitter:card', 'summary_large_image'],
+  ].map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join('\n');
+}
+
+// ゲームのページのカード
+export function gameOgp(g) {
+  return ogpTags({
+    path: `${g.slug}/`,
+    image: `og/${g.slug}.png`,
+    title: `${g.name}｜${g.tagline}`,
+    description: `${g.theme}がテーマの育成×スロット。1回${g.playTime.split('。')[0]}。スマホの縦画面で、登録なしですぐ遊べる。`,
+  });
+}
+
 export function repoUrl(repo) {
   const url = `https://github.com/${repo}`;
   if (!REPO_LINK.test(url)) throw new Error(`リポジトリの名前がシリーズの形でない（${repo}）`);
@@ -65,7 +100,8 @@ export function render(data) {
   const hub = data.infra.find((x) => x.slug === 'dopa-games');
   const tpl = data.infra.find((x) => x.slug === 'dopa-template');
   const links = [hub && `<a href="${esc(repoUrl(hub.repo))}">このページと企画案（${esc(hub.repo)}）</a>`, tpl && `<a href="${esc(repoUrl(tpl.repo))}">新作のテンプレート（${esc(tpl.repo)}）</a>`].filter(Boolean).join('<br>');
-  const fill = { REPOS: links, STYLE: read('site/style.css').trim(), SCRIPT: read('site/app.js').trim(), GAMES: sorted.map(card).join('\n'), REEL: reel, RESULT: result, DATA: json, AS_OF: esc(data.asOf) };
+  const ogp = ogpTags({ path: '', image: 'og/dopa-games.png', title: 'ドパシリーズ｜1タップで1年。スロットで育てる小さなゲーム', description: `${games.filter((g) => g.status === 'published').map((g) => g.name).join('・')}が遊べます。1回数分、スマホの縦画面で、登録なしですぐ遊べる。` });
+  const fill = { OGP: ogp, REPOS: links, STYLE: read('site/style.css').trim(), SCRIPT: read('site/app.js').trim(), GAMES: sorted.map(card).join('\n'), REEL: reel, RESULT: result, DATA: json, AS_OF: esc(data.asOf) };
   return read('site/index.template.html').replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
     if (!(k in fill)) throw new Error(`差し込み口 ${m} の中身がない`);
     return fill[k];

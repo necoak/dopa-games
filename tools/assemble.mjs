@@ -4,10 +4,10 @@
 // <games>/<slug>/dist/index.html（各ゲームの main をチェックアウトしたもの）を <out>/<slug>/index.html に置き、
 // ランディングページ（dist/index.html）を <out>/index.html、deploy/_headers を <out>/_headers に置く。
 // 外への通信はしない（ゲームの取得はワークフローが git でする）。Node.js の標準機能だけ。
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REPO_LINK } from './build.mjs';
+import { REPO_LINK, OGP_URL, OGP_META, gameOgp } from './build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -17,13 +17,24 @@ export function publishedGames(data) {
 
 // 配る HTML の検査。ゲームのリポジトリの静的チェックと同じ約束を、ここでもう一度見る
 // allowRepoLinks：ランディングページだけ、シリーズのリポジトリへの <a href> を許す（G-08）
-export function checkHtml(name, html, { allowRepoLinks = false } = {}) {
+// allowOgp：カードの <meta> の中の公開先の URL を許す（G-11）
+export function checkHtml(name, html, { allowRepoLinks = false, allowOgp = false } = {}) {
   const problems = [];
   if (!/^<!DOCTYPE html>/i.test(html.trimStart())) problems.push('<!DOCTYPE html> で始まっていない');
-  const body = allowRepoLinks ? html.replace(/<a ([^>]*)href="([^"]+)"/g, (m, a, u) => (REPO_LINK.test(u) ? `<a ${a}href=""` : m)) : html;
+  let body = allowRepoLinks ? html.replace(/<a ([^>]*)href="([^"]+)"/g, (m, a, u) => (REPO_LINK.test(u) ? `<a ${a}href=""` : m)) : html;
+  if (allowOgp) body = body.replace(OGP_META, (m, a, k, u) => (OGP_URL.test(u) ? '' : m));
   if (/https?:\/\//i.test(body)) problems.push('http(s):// の参照がある');
   if (/(src|href)\s*=\s*["']\/\//i.test(html)) problems.push('プロトコル相対の参照がある');
   if (problems.length) throw new Error(`${name}: ${problems.join('、')}`);
+}
+
+// G-11：ゲームの HTML の <head> にカードの <meta> を差し込む。ゲームが自分で og: を持っていれば、そちらを使う
+export function injectOgp(game, html) {
+  if (/<meta\s[^>]*property\s*=\s*["']og:/i.test(html)) return html;
+  const tags = gameOgp(game);
+  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, `${tags}\n</head>`);
+  if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => `${m}\n${tags}`);
+  throw new Error(`${game.slug}: <head> がないので、カードを差し込めない`);
 }
 
 // G-09：ゲームの HTML の版の目印 <meta name="dopa-version" content="0.1.1"> を読む。なければ null
@@ -45,19 +56,26 @@ export function versionNotes(game, html) {
   return [];
 }
 
-export function assemble({ data, landing, headers, gamesDir, outDir }) {
+export function assemble({ data, landing, headers, ogDir, gamesDir, outDir }) {
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  checkHtml('ランディングページ', landing, { allowRepoLinks: true });
+  checkHtml('ランディングページ', landing, { allowRepoLinks: true, allowOgp: true });
   writeFileSync(join(outDir, 'index.html'), landing);
   if (!/Content-Security-Policy:.*default-src 'none'/.test(headers)) throw new Error("_headers に default-src 'none' の CSP がない");
   writeFileSync(join(outDir, '_headers'), headers);
+  // カードの画像（G-11）。ページからは読まない。X や LINE がカードを作るときに取りに来る
+  const ogs = ogDir && existsSync(ogDir) ? readdirSync(ogDir).filter((f) => /^[a-z0-9-]+\.png$/.test(f)) : [];
+  if (ogs.length) mkdirSync(join(outDir, 'og'), { recursive: true });
+  for (const f of ogs) copyFileSync(join(ogDir, f), join(outDir, 'og', f));
   const placed = [];
   for (const g of publishedGames(data)) {
     const src = join(gamesDir, g.slug, 'dist', 'index.html');
     if (!existsSync(src)) throw new Error(`${g.slug}: ${src} がない（公開中なのに取れていない）`);
-    const html = readFileSync(src, 'utf8');
-    checkHtml(g.slug, html);
+    const raw = readFileSync(src, 'utf8');
+    checkHtml(g.slug, raw);
+    const html = injectOgp(g, raw);
+    checkHtml(g.slug, html, { allowOgp: true });
+    if (!ogs.includes(`${g.slug}.png`)) throw new Error(`${g.slug}: カードの画像 deploy/og/${g.slug}.png がない`);
     // ランディングページの相対リンク ../<slug>/ は、サイトの直下の /<slug>/ に届く
     if (g.pagesPath !== `../${g.slug}/`) throw new Error(`${g.slug}: pagesPath が ../${g.slug}/ でない`);
     mkdirSync(join(outDir, g.slug), { recursive: true });
@@ -81,6 +99,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       data,
       landing: readFileSync(join(root, 'dist/index.html'), 'utf8'),
       headers: readFileSync(join(root, 'deploy/_headers'), 'utf8'),
+      ogDir: join(root, 'deploy/og'),
       gamesDir: resolve(gamesDir),
       outDir: resolve(outDir),
     });

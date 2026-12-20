@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | `/` | ランディングページ | このリポジトリの `dist/index.html` |
 | `/dopa-<名前>/` | 公開中のゲーム（`data/games.json` の `status` が `published`） | 各ゲームのリポジトリの `main` の `dist/index.html` だけ（自己テスト入りの `dist/index.test.html` は出さない） |
+| `/og/<slug>.png` | URL を貼ったときのカードの画像（G-11）。入口とゲームのページの `<meta property="og:image">` が指す | このリポジトリの `deploy/og/`（`node tools/og/shoot.mjs` で作る） |
 | 全ページ | ヘッダー：CSP（`default-src 'none'`。外への通信をブラウザが止める）ほか | `deploy/_headers` |
 
 - **URL：`https://dopa-games.pages.dev/`**（2026-12-19 に最初の公開。プロジェクト名 `dopa-games`。GitHub の変数 `CF_PAGES_PROJECT` は足していない）
@@ -22,7 +23,7 @@
 
 1. ランディングページを作り直してコミットと一致するか、`node --test tests/` に合格するかを見る
 2. 公開中のゲームごとに、`main` の `dist/index.html` だけを取る（`git clone --sparse`）
-3. `node tools/assemble.mjs --games _games --out _site` でサイトを組み立てる。ゲームの HTML に `http(s)://` の参照があれば止める。ゲームの版の目印 `<meta name="dopa-version">` を読み、`data/games.json` の版とずれていれば（目印がなければ）、実行の画面に黄色の警告を出す（止めない。G-09）
+3. `node tools/assemble.mjs --games _games --out _site` でサイトを組み立てる。ゲームのページの `<head>` に、そのゲームのカード（OGP）の `<meta>` を差し込み、`deploy/og/` の画像を `/og/` に置く（G-11）。ゲームの HTML に `http(s)://` の参照があれば止める。ゲームの版の目印 `<meta name="dopa-version">` を読み、`data/games.json` の版とずれていれば（目印がなければ）、実行の画面に黄色の警告を出す（止めない。G-09）
 4. Cloudflare の鍵があれば `wrangler pages deploy` で出す。なければ組み立てまでで止める（失敗にしない）
 
 Actions の部品：`actions/checkout@v5`・`actions/setup-node@v5`（Node 24）、`cloudflare/wrangler-action@v3`（2026-12-19 の時点で Node 20 の古い形のまま。GitHub が Node 24 で動かしていて、警告が出るが公開には影響しない。新しい版が出たら上げる）。
