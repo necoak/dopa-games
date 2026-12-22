@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-22",
   "note": "ランディングページ（dist/index.html）と docs/catalog.md の正。進み具合の正は各リポジトリの docs/status.md。ここは要約なので、マイルストーンが変わったら asOf と一緒に直す",
   "games": [
     {
@@ -14,13 +14,13 @@
       "goal": "高校・大学・社会人のどれかのドラフトで指名されて入団する",
       "carryOver": "入団した選手がチームメイトになり、次の選手を後押しする",
       "status": "published",
-      "version": "0.1",
+      "version": "0.2",
       "pagesPath": "../dopa-yakyu/",
       "listed": true,
       "repo": "necoak/dopa-yakyu",
       "defaultBranch": "main",
       "template": "テンプレート以前（テンプレートの元の元）",
-      "progress": "M0〜M15 完了・公開中。M16（ゲームの調整 Q1〜Q4）が進行中"
+      "progress": "M0〜M17 完了。0.2（ゲームの調整 Q1〜Q4、版の目印とシリーズへのリンク）を公開中"
     },
     {
       "slug": "dopa-boxing",

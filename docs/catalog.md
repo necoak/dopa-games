@@ -1,6 +1,6 @@
 # 作品の一覧
 
-時点：2026-12-20（`data/games.json` の `asOf`）
+時点：2026-12-22（`data/games.json` の `asOf`）
 
 **進み具合の正は、各リポジトリの `docs/status.md`**。ここは要約です。マイルストーンが進んだら、`data/games.json` と一緒にここを直します（[publishing.md](publishing.md) の「ハブの更新」）。
 
@@ -10,7 +10,7 @@
 
 | 作品 | 題材 | 状態 | 版 | 公開先（いま） | リポジトリ | 既定のブランチ | 進み具合 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ドパ球（ドパだま） | 野球 | 公開中 | 0.1 | `dopa-games.pages.dev/dopa-yakyu/`（古い：`necoak.github.io/dopa-yakyu/`） | `necoak/dopa-yakyu` | `main` | M0〜M15 完了・公開中。M16（ゲームの調整 Q1〜Q4）が進行中 |
+| ドパ球（ドパだま） | 野球 | 公開中 | 0.2 | `dopa-games.pages.dev/dopa-yakyu/`（古い：`necoak.github.io/dopa-yakyu/`） | `necoak/dopa-yakyu` | `main` | M0〜M17 完了。0.2（ゲームの調整 Q1〜Q4、版の目印とシリーズへのリンク）を公開中 |
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
 | ドパ歌（ドパうた） | 大晦日の歌番組 | 開発中 | 0.2 | — | `necoak/dopa-uta-gassen` | `claude/stoic-ramanujan-ygdohk` | M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち |
 | ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 1.0.1 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `main` | 1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した） |
@@ -29,6 +29,8 @@
 - 1タップで1年。小1〜社会人まで最長18スピン、約3〜5分。ドラフトで指名されて入団すればクリア
 - シリーズの最初の作品で、体制（PO・PM・qa・e2e など）と品質ゲートはここで生まれた。テンプレートより前から作っているので、`template.json` はない
 - 公開：GitHub Pages（2026-12-08 にユーザーが決めた。比較の資料と Cloudflare Pages の手順書はそのリポジトリの `docs/publish/`）。2026-12-19 から Cloudflare Pages（`dopa-games.pages.dev/dopa-yakyu/`）にも出している（G-07）
+- 2026-12-22 に 0.2（`main` の `0d767b9`）：初期能力ガチャの引き直しとチームメイトのボーナスの上限をなくし、ドパゾーンの年の大きな伸びを保証した。版の目印（G-09）とタイトルのシリーズへのリンク（G-10）も入った
+- 変更履歴は、そのリポジトリの `docs/changelog.md`
 
 ### ドパ拳
 
