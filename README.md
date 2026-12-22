@@ -18,6 +18,7 @@
 | ドパ拳 | ボクシング | 開発中 | `necoak/dopa-boxing` |
 | ドパ歌 | 大晦日の歌番組 | 開発中 | `necoak/dopa-uta-gassen` |
 | ドパ漫 | 年末の漫才の大会 | 公開中 | `necoak/dopa-manzai` |
+| ドパ襷 | 大学駅伝の監督 | 開発中 | `necoak/dopa-ekiden` |
 | ドパ雛形 | 新作のテンプレート | — | `necoak/dopa-template` |
 
 くわしくは [docs/catalog.md](docs/catalog.md)。

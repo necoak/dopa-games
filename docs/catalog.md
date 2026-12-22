@@ -1,6 +1,6 @@
 # 作品の一覧
 
-時点：2026-12-20（`data/games.json` の `asOf`）
+時点：2026-12-22（`data/games.json` の `asOf`）
 
 **進み具合の正は、各リポジトリの `docs/status.md`**。ここは要約です。マイルストーンが進んだら、`data/games.json` と一緒にここを直します（[publishing.md](publishing.md) の「ハブの更新」）。
 
@@ -14,6 +14,7 @@
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
 | ドパ歌（ドパうた） | 大晦日の歌番組 | 開発中 | 0.2 | — | `necoak/dopa-uta-gassen` | `claude/stoic-ramanujan-ygdohk` | M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち |
 | ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 1.0.1 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `main` | 1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した） |
+| ドパ襷（ドパだすき） | 大学駅伝の監督 | 開発中 | 0.1 | — | `necoak/dopa-ekiden` | `main` | M0（準備）の途中。企画書を書いたところ |
 
 ## 土台
 
@@ -49,3 +50,9 @@
 - 0.2 で「結成10年物語」（ガチャで組んだコンビを10年以内に優勝させる育成）に作り直し、2026-12-20 に 1.0 として公開した（`main` の `1ef5b74`）。版の目印（G-09）とタイトルのシリーズへのリンク・引っ越しの案内（G-10）も入った
 - 2026-12-20 に 1.0.1（`main` の `f166dc4`）：iPhone の結成ガチャの崩れと、決勝の暫定順位の表示の不具合を直した
 - 変更履歴は、そのリポジトリの `docs/changelog.md`
+
+### ドパ襷
+
+- 架空の大学の駅伝部の監督。12人を育てて8区間に並べ、走っている部員に声をかける。最長4年で、総合優勝すればクリア
+- テンプレート 1.1.0 から 2026-12-22 に作った。企画案は [ideas/ekiden.md](ideas/ekiden.md)、企画書の正はそのリポジトリの `docs/game-design.md`
+- 正月（1月2日）に 0.1 を公開するのが目標

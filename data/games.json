@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-22",
   "note": "ランディングページ（dist/index.html）と docs/catalog.md の正。進み具合の正は各リポジトリの docs/status.md。ここは要約なので、マイルストーンが変わったら asOf と一緒に直す",
   "games": [
     {
@@ -81,6 +81,26 @@
       "defaultBranch": "main",
       "template": "1.0.0（2026-12-19）",
       "progress": "1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した）"
+    },
+    {
+      "slug": "dopa-ekiden",
+      "name": "ドパ襷",
+      "reading": "ドパだすき",
+      "kanji": "襷",
+      "color": "#0b5fa5",
+      "theme": "大学駅伝の監督",
+      "tagline": "監督は、走れない。育てて、並べて、車から叫ぶ",
+      "playTime": "最長4年 約10分",
+      "goal": "4年の契約のあいだに、架空の大学駅伝で総合優勝する",
+      "carryOver": "大学の名門度が上がり、次の監督によい新入生が来る。卒業生が名鑑に残る",
+      "status": "developing",
+      "version": "0.1",
+      "pagesPath": null,
+      "listed": true,
+      "repo": "necoak/dopa-ekiden",
+      "defaultBranch": "main",
+      "template": "1.1.0（2026-12-22）",
+      "progress": "M0（準備）の途中。企画書を書いたところ"
     }
   ],
   "infra": [
