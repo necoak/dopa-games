@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "note": "ランディングページ（dist/index.html）と docs/catalog.md の正。進み具合の正は各リポジトリの docs/status.md。ここは要約なので、マイルストーンが変わったら asOf と一緒に直す",
   "games": [
     {
@@ -81,6 +81,26 @@
       "defaultBranch": "main",
       "template": "1.0.0（2026-12-19）",
       "progress": "1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した）"
+    },
+    {
+      "slug": "dopa-block",
+      "name": "ドパブロック",
+      "reading": "ドパブロック",
+      "kanji": "B",
+      "color": "#1565c0",
+      "theme": "色ブロックのパズル",
+      "tagline": "くっつけて、出口からドドドッと一気に出す",
+      "playTime": "約4分（ドパモードは約1〜2分）",
+      "goal": "持ち手数を使い切る前に、8面のブロックを全部出す",
+      "carryOver": "消したブロックのかけらで模型ができ、次の回の始めのアイテムが選べる",
+      "status": "developing",
+      "version": "0.1",
+      "pagesPath": null,
+      "listed": false,
+      "repo": "necoak/dopa-block",
+      "defaultBranch": "claude/great-davinci-sd40ld",
+      "template": "1.1.1（2026-12-24）",
+      "progress": "M0（準備）が進行中。次の M1 で手ざわりの試作を作り、ユーザーが触って続けるかを決める"
     }
   ],
   "infra": [
