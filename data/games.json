@@ -100,7 +100,7 @@
       "repo": "necoak/dopa-block",
       "defaultBranch": "claude/great-davinci-sd40ld",
       "template": "1.1.1（2026-12-24）",
-      "progress": "M1（手ざわりの試作）が完了。ユーザーが4回試遊して、続けると決めた。次は M2（盤とルール）"
+      "progress": "M2（盤とルール）の途中。通常8面・ドパモード5面を通して遊べる版ができ、5回めの試遊に出している。次は難しさの調整と、模型・保存の土台"
     }
   ],
   "infra": [

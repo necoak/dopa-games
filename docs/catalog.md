@@ -14,7 +14,7 @@
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
 | ドパ歌（ドパうた） | 大晦日の歌番組 | 開発中 | 0.2 | — | `necoak/dopa-uta-gassen` | `claude/stoic-ramanujan-ygdohk` | M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち |
 | ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 1.0.1 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `main` | 1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した） |
-| ドパブロック | 色ブロックのパズル | 開発中（入口にはまだ載せない） | 0.1 | — | `necoak/dopa-block` | `claude/great-davinci-sd40ld` | M1（手ざわりの試作）が完了。ユーザーが4回試遊して、続けると決めた。次は M2（盤とルール） |
+| ドパブロック | 色ブロックのパズル | 開発中（入口にはまだ載せない） | 0.1 | — | `necoak/dopa-block` | `claude/great-davinci-sd40ld` | M2（盤とルール）の途中。通常8面・ドパモード5面を通して遊べる版ができ、5回めの試遊に出している。次は難しさの調整と、模型・保存の土台 |
 
 ## 土台
 
