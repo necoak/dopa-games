@@ -23,6 +23,7 @@
 | ドパ拳 | ボクサーを入門から王座まで | `necoak/dopa-boxing` |
 | ドパ歌 | 大晦日の歌番組のプロデューサー | `necoak/dopa-uta-gassen` |
 | ドパ漫 | 年末の漫才の大会を1大会3分で | `necoak/dopa-manzai` |
+| ドパ絵 | 1画ずつみんなで1枚の絵を描く | `necoak/dopa-paint` |
 
 ### 候補・保留・見送り
 

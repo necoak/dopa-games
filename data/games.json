@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-27",
   "note": "ランディングページ（dist/index.html）と docs/catalog.md の正。進み具合の正は各リポジトリの docs/status.md。ここは要約なので、マイルストーンが変わったら asOf と一緒に直す",
   "games": [
     {
@@ -81,6 +81,26 @@
       "defaultBranch": "main",
       "template": "1.0.0（2026-12-19）",
       "progress": "1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した）"
+    },
+    {
+      "slug": "dopa-paint",
+      "name": "ドパ絵",
+      "reading": "ドパえ",
+      "kanji": "絵",
+      "color": "#a3154f",
+      "theme": "みんなでお絵かき",
+      "tagline": "1台のスマホを回して、1画ずつみんなで1枚の絵を描く",
+      "playTime": "約3〜5分（2〜6人）",
+      "goal": "お題の絵を、みんなで1枚描き上げる",
+      "carryOver": "絵が額に入って美術館に残る。画像でも保存できる",
+      "status": "published",
+      "version": "0.1",
+      "pagesPath": "../dopa-paint/",
+      "listed": true,
+      "repo": "necoak/dopa-paint",
+      "defaultBranch": "main",
+      "template": "使っていない（育成スロットではないので、1枚の小さな作りにした）",
+      "progress": "0.1 を公開中。実機での確認はこれから"
     }
   ],
   "infra": [
