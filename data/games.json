@@ -94,13 +94,13 @@
       "goal": "お題の絵を、みんなで1枚描き上げる",
       "carryOver": "絵が額に入って美術館に残る。画像でも保存できる",
       "status": "published",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "pagesPath": "../dopa-paint/",
       "listed": true,
       "repo": "necoak/dopa-paint",
       "defaultBranch": "main",
       "template": "使っていない（育成スロットではないので、1枚の小さな作りにした）",
-      "progress": "0.3.1（1画ごとの観客の反応と「はっぴょうかい」）を公開中。実機での確認はこれから"
+      "progress": "0.3.2（描く回数をお題に合わせ、お題をやさしくした）を公開中。実機での確認はこれから"
     }
   ],
   "infra": [
