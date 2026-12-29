@@ -19,6 +19,7 @@
 | ドパ歌 | 大晦日の歌番組 | 公開中 | `necoak/dopa-uta-gassen` |
 | ドパ漫 | 年末の漫才の大会 | 公開中 | `necoak/dopa-manzai` |
 | ドパ絵 | みんなでお絵かき | 公開中 | `necoak/dopa-paint` |
+| ドパブロック | 色ブロックのパズル | 公開中 | `necoak/dopa-block` |
 | ドパ雛形 | 新作のテンプレート | — | `necoak/dopa-template` |
 
 くわしくは [docs/catalog.md](docs/catalog.md)。
