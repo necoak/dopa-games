@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | ドパ球 | 野球 | 公開中 | `necoak/dopa-yakyu` |
 | ドパ拳 | ボクシング | 開発中 | `necoak/dopa-boxing` |
-| ドパ歌 | 大晦日の歌番組 | 開発中 | `necoak/dopa-uta-gassen` |
+| ドパ歌 | 大晦日の歌番組 | 公開中 | `necoak/dopa-uta-gassen` |
 | ドパ漫 | 年末の漫才の大会 | 公開中 | `necoak/dopa-manzai` |
 | ドパ絵 | みんなでお絵かき | 公開中 | `necoak/dopa-paint` |
 | ドパ雛形 | 新作のテンプレート | — | `necoak/dopa-template` |
