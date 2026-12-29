@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-29",
   "note": "ランディングページ（dist/index.html）と docs/catalog.md の正。進み具合の正は各リポジトリの docs/status.md。ここは要約なので、マイルストーンが変わったら asOf と一緒に直す",
   "games": [
     {
@@ -49,18 +49,18 @@
       "kanji": "歌",
       "color": "#6b2fb3",
       "theme": "大晦日の歌番組",
-      "tagline": "予算をやりくりして、大晦日の歌番組をつくる",
-      "playTime": "1年 約3〜5分。勇退か更迭まで続く",
-      "goal": "毎年、目標視聴率に届いて他局を上回る",
-      "carryOver": "歌手が年をまたいで育つ。殿堂に残る",
-      "status": "developing",
-      "version": "0.2",
-      "pagesPath": null,
+      "tagline": "大晦日の歌番組を、ガチャで組む",
+      "playTime": "1年 数分。勇退か更迭まで続く",
+      "goal": "毎年、目標視聴率に届いて、番組を長く続ける",
+      "carryOver": "使わなかった引き直し券が翌年に残る。最高記録が残る",
+      "status": "published",
+      "version": "1.0",
+      "pagesPath": "../dopa-uta-gassen/",
       "listed": true,
       "repo": "necoak/dopa-uta-gassen",
-      "defaultBranch": "claude/stoic-ramanujan-ygdohk",
+      "defaultBranch": "main",
       "template": "1.0.0（2026-12-12）",
-      "progress": "M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち"
+      "progress": "1.0（企画・スポンサー・司会・歌手・演出を、ルーレットとガチャで決める形）を公開中。実機での確認はこれから"
     },
     {
       "slug": "dopa-manzai",

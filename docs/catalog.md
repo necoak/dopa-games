@@ -1,6 +1,6 @@
 # 作品の一覧
 
-時点：2026-12-27（`data/games.json` の `asOf`）
+時点：2026-12-29（`data/games.json` の `asOf`）
 
 **進み具合の正は、各リポジトリの `docs/status.md`**。ここは要約です。マイルストーンが進んだら、`data/games.json` と一緒にここを直します（[publishing.md](publishing.md) の「ハブの更新」）。
 
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ドパ球（ドパだま） | 野球 | 公開中 | 0.2 | `dopa-games.pages.dev/dopa-yakyu/`（古い：`necoak.github.io/dopa-yakyu/`） | `necoak/dopa-yakyu` | `main` | M0〜M17 完了。0.2（ゲームの調整 Q1〜Q4、版の目印とシリーズへのリンク）を公開中 |
 | ドパ拳（ドパけん） | ボクシング | 開発中 | 0.1 | — | `necoak/dopa-boxing` | `claude/great-galileo-1pf6y6` | M0〜M3 完了。M4（演出）が進行中 |
-| ドパ歌（ドパうた） | 大晦日の歌番組 | 開発中 | 0.2 | — | `necoak/dopa-uta-gassen` | `claude/stoic-ramanujan-ygdohk` | M0〜M4 完了。M5（調整・QA・リリース）の途中で、実機の確認の返事待ち |
+| ドパ歌（ドパうた） | 大晦日の歌番組 | 公開中 | 1.0 | `dopa-games.pages.dev/dopa-uta-gassen/` | `necoak/dopa-uta-gassen` | `main` | 1.0（企画・スポンサー・司会・歌手・演出を、ルーレットとガチャで決める形）を公開中。実機での確認はこれから |
 | ドパ漫（ドパまん） | 年末の漫才の大会 | 公開中 | 1.0.1 | `dopa-games.pages.dev/dopa-manzai/`（古い：`necoak.github.io/dopa-manzai/`） | `necoak/dopa-manzai` | `main` | 1.0.1「結成10年物語」を公開中（iPhone の結成ガチャの崩れと決勝の暫定順位を直した） |
 | ドパ絵（ドパえ） | みんなでお絵かき | 公開中 | 0.3.2 | `dopa-games.pages.dev/dopa-paint/` | `necoak/dopa-paint` | `main` | 0.3.2（描く回数をお題に合わせ、お題をやさしくした）を公開中。実機での確認はこれから |
 
@@ -41,9 +41,10 @@
 
 ### ドパ歌
 
-- 大晦日の歌番組（架空）のプロデューサー。予算をやりくりし、2つの組を接戦にして、他局と視聴率を争う。勇退か更迭で終わる
+- 架空の歌番組のプロデューサーになって、企画もスポンサーも司会も歌手も、ルーレットとガチャで決めます。引き直し券をどこで使うかが勝負。毎年の目標視聴率に届けば続投、続けて下回ると更迭です
+- 2026-12-29 に 1.0 として公開した。最初の「予算をやりくりする形」から、ガチャで決める形に作り替えた。版の目印（G-09）とタイトルのシリーズへのリンク（G-10）も入った
 - テンプレート 1.0.0 から作った最初のゲーム（2026-12-12）
-- 画面の流れの見本が、そのリポジトリの `docs/mock/screen-flow.html` にある
+- 変更履歴は、そのリポジトリの `docs/changelog.md`
 
 ### ドパ漫
 
