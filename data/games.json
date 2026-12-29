@@ -101,6 +101,26 @@
       "defaultBranch": "main",
       "template": "使っていない（育成スロットではないので、1枚の小さな作りにした）",
       "progress": "0.3.2（描く回数をお題に合わせ、お題をやさしくした）を公開中。実機での確認はこれから"
+    },
+    {
+      "slug": "dopa-block",
+      "name": "ドパブロック",
+      "reading": "ドパブロック",
+      "kanji": "消",
+      "color": "#1a5fa8",
+      "theme": "色ブロックのパズル",
+      "tagline": "色ブロックを指で引いて、同じ色の出口へスイスイ出す",
+      "playTime": "1ステージ10面。途中でやめても続きから",
+      "goal": "3ステージ30面を消し切る",
+      "carryOver": "面ごとの★と、かけらで組み上がる8つの模型",
+      "status": "published",
+      "version": "0.1",
+      "pagesPath": "../dopa-block/",
+      "listed": true,
+      "repo": "necoak/dopa-block",
+      "defaultBranch": "main",
+      "template": "1.1.1（2026-12-24）",
+      "progress": "0.1（3ステージ30面）を公開中。実機での確認はこれから"
     }
   ],
   "infra": [
