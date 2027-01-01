@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-02",
   "note": "ランディングページ（dist/index.html）と docs/catalog.md の正。進み具合の正は各リポジトリの docs/status.md。ここは要約なので、マイルストーンが変わったら asOf と一緒に直す",
   "games": [
     {
@@ -121,6 +121,26 @@
       "defaultBranch": "main",
       "template": "1.1.1（2026-12-24）",
       "progress": "0.1（3ステージ30面）を公開中。実機での確認はこれから"
+    },
+    {
+      "slug": "dopa-ekiden",
+      "name": "ドパ襷",
+      "reading": "ドパだすき",
+      "kanji": "襷",
+      "color": "#0b7285",
+      "theme": "正月の大学駅伝",
+      "tagline": "正月の大学駅伝へ。ガチャでチームを育て、襷をつないで総合優勝をねらう",
+      "playTime": "最長10年。途中でやめても続きから",
+      "goal": "10年目までに、架空の正月の駅伝で総合優勝する",
+      "carryOver": "区間賞を取った卒業生が名鑑に残る",
+      "status": "published",
+      "version": "0.1",
+      "pagesPath": "../dopa-ekiden/",
+      "listed": true,
+      "repo": "necoak/dopa-ekiden",
+      "defaultBranch": "main",
+      "template": "1.1.0（2026-12-22）",
+      "progress": "0.1（新入生と練習のガチャでチームを育て、正月の駅伝を走る形）を公開中"
     }
   ],
   "infra": [
